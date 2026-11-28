@@ -48,10 +48,19 @@
             </section>
         </main>
     </div> <!-- End content-wrapper -->
+    @include('workspace.tasksManagment.mytasks.details')
 @endsection
 @section('script')
+    @if ($taskSlug)
+        <script>
+            $(function() {
+                $('#show-task').modal('show');
+            });
+        </script>
+    @endif
     <script>
         $(function() {
+            let urlParams = new URLSearchParams(window.location.search);
             var Calendar = FullCalendar.Calendar;
             var taskCalendar = @json($taskCalendar);
             var date = new Date();
@@ -77,8 +86,46 @@
                 events: taskCalendar,
                 editable: true,
                 droppable: true, // this allows things to be dropped onto the calendar !!!
+                eventClick: function(info) {
+
+                    let taskSlug = info.event.extendedProps.slug;
+
+                    $('#show-task').modal('show');
+
+                    $('.task-detail-container').html(
+                        '<div class="text-center p-3">جاري تحميل البيانات...</div>'
+                    );
+
+                    $.ajax({
+                        url: "{{ url()->current() }}",
+                        type: "GET",
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        data: {
+                            task_slug: taskSlug
+                        },
+                        success: function(response) {
+                            console.log(response);
+                            $('.task-details-table').html(response.taskRender);
+
+                            let newUrl = new URL(window.location.href);
+                            newUrl.searchParams.set('task_slug', taskSlug);
+
+                            history.pushState(null, '', newUrl);
+                        },
+                        error: function(xhr) {
+                            console.log(xhr.responseText);
+                        }
+                    });
+                }
             });
             calendar.render();
+            $(document).on('click', '.close-details-task', function(e) {
+                let newUrl = new URL(window.location.href);
+                newUrl.searchParams.delete('task_slug');
+                history.pushState(null, '', newUrl);
+            });
         });
     </script>
 @endsection

@@ -310,27 +310,52 @@ class TasksController extends Controller
     /**
      * Display the "My Tasks" page.
      *
-     * @return \Illuminate\View\View
+     * @return \Illuminate\View\View|\Illuminate\Http\JsonResponse
      */
+
     public function myTasks()
     {
-        $taskCalendar = [];
-        // Prepare the task calendar events.
-        $tasks = Tasks::with('episode.program')->assigned()->get();
-        // Map the tasks to calendar events.
+        $taskDetail = null;
+        // Retrieve the task slug from the request.
+        $taskSlug = request()->input('task_slug');
+        // Initialize the query for tasks with related episode and program, and assigned user.
+        $query = Tasks::with('episode.program')->assigned();
+        // Load task details
+        if (filled($taskSlug)) {
+            // Retrieve the task details based on the slug.
+            $taskDetail = (clone $query)->where('slug', $taskSlug)->first();
+            // If the request is an AJAX request, return the task render view.
+            if (request()->ajax()) {
+                // Return the rendered view for the task.
+                return response()->json([
+                    'taskRender' => view(
+                        'workspace.tasksManagment.mytasks.render',
+                        compact('taskDetail', 'taskSlug')
+                    )->render()
+                ]);
+            }
+        }
+        // Load calendar tasks independently
+        $tasks = $query->get();
+        // Map tasks to calendar events format
         $taskCalendar = $tasks->map(function ($task) {
             return [
-                'title' => $task->title . '-' . $task->episode->program->name . '-' . $task->episode->title,
+                'slug' => $task->slug,
+                'title' => $task->title . ' - ' .
+                    $task->episode->program->name . ' - ' .
+                    $task->episode->title,
                 'start' => $task->due_at,
                 'backgroundColor' => match ($task->status) {
-                    TaskEnum::PENDING->value => ' #17233C', //red
-                    TaskEnum::IN_PROGRESS->value => '#0D326B', //blue
-                    TaskEnum::COMPLETED->value => '#397BC1', //green
+                    TaskEnum::PENDING->value => '#17233C',
+                    TaskEnum::IN_PROGRESS->value => '#0D326B',
+                    TaskEnum::COMPLETED->value => '#397BC1',
+                    default => '#17233C',
                 },
                 'allDay' => true
             ];
         });
-        // Transform the tasks into calendar events.
-        return view('workspace.tasksManagment.mytasks.index', compact('taskCalendar'));
+        // Return the view for the "My Tasks" page with the calendar and task details.
+        return view('workspace.tasksManagment.mytasks.index', compact('taskCalendar', 'taskDetail', 'taskSlug'));
     }
+
 }
