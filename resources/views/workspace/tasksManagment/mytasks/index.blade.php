@@ -53,6 +53,7 @@
     <script>
         $(function() {
             var Calendar = FullCalendar.Calendar;
+            var taskCalendar = @json($taskCalendar);
             var date = new Date();
             var d = date.getDate();
             var m = date.getMonth();
@@ -73,13 +74,7 @@
                 },
                 themeSystem: 'bootstrap',
                 //Random default events
-                events: [{
-                    title: 'All Day Event',
-                    start: new Date(y, m, 1),
-                    backgroundColor: '#f56954', //red
-                    borderColor: '#f56954', //red
-                    allDay: true
-                }],
+                events: taskCalendar,
                 editable: true,
                 droppable: true, // this allows things to be dropped onto the calendar !!!
             });

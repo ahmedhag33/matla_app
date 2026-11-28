@@ -13,6 +13,7 @@ use App\Models\Segments;
 use App\Models\Tasks;
 use App\Service\Base\JsonAPIMessages;
 use App\Service\Enum\HttpStatusCode;
+use App\Service\Enum\TaskEnum;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 
@@ -313,6 +314,23 @@ class TasksController extends Controller
      */
     public function myTasks()
     {
-        return view('workspace.tasksManagment.mytasks.index');
+        $taskCalendar = [];
+        // Prepare the task calendar events.
+        $tasks = Tasks::with('episode.program')->assigned()->get();
+        // Map the tasks to calendar events.
+        $taskCalendar = $tasks->map(function ($task) {
+            return [
+                'title' => $task->title . '-' . $task->episode->program->name . '-' . $task->episode->title,
+                'start' => $task->due_at,
+                'backgroundColor' => match ($task->status) {
+                    TaskEnum::PENDING->value => ' #17233C', //red
+                    TaskEnum::IN_PROGRESS->value => '#0D326B', //blue
+                    TaskEnum::COMPLETED->value => '#397BC1', //green
+                },
+                'allDay' => true
+            ];
+        });
+        // Transform the tasks into calendar events.
+        return view('workspace.tasksManagment.mytasks.index', compact('taskCalendar'));
     }
 }

@@ -11,6 +11,7 @@ use App\Service\Enum\Crud;
 use App\Service\Enum\TaskEnum;
 use App\Service\Enum\TaskPriorityEnum;
 use App\Service\Layouts\GenralStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
@@ -149,6 +150,16 @@ class Tasks extends Model
     public function segment()
     {
         return $this->belongsTo(Segments::class, 'segment_id');
+    }
+    /**
+     * Scope a query to only include tasks assigned to the currently authenticated member.
+     *
+     * @param  Builder $query
+     * @return Builder
+     */
+    public function scopeAssigned(Builder $query)
+    {
+        return $query->where('assigned_id', auth()->guard('member')->user()->id);
     }
     /**
      * Interact with the due at attribute.
