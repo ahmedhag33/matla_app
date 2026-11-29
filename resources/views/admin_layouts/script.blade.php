@@ -37,6 +37,11 @@
  <script src="{{ asset('public/dashboard/plugins/jsgrid/jsgrid.min.js') }}"></script>
  <script src="{{ asset('public/dashboard/plugins/summernote/summernote-bs4.min.js') }}"></script>
  <script src="{{ asset('public/dashboard/plugins/fullcalendar/main.js') }}"></script>
+ <script src="{{ asset('public/dashboard/plugins/ekko-lightbox/ekko-lightbox.min.js') }}"></script>
+ <!-- overlayScrollbars -->
+ <script src="{{ asset('public/dashboard/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js') }}"></script>
+ <script src="{{ asset('public/dashboard/plugins/filterizr/jquery.filterizr.min.js') }}"></script>
+
  <script>
      toastr.options = {
          "closeButton": true,

@@ -33,6 +33,9 @@
  <link rel="stylesheet" href="{{ asset('public/dashboard/plugins/jsgrid/jsgrid-theme.min.css') }}">
  <link rel="stylesheet" href="{{ asset('public/dashboard/plugins/summernote/summernote-bs4.min.css') }}">
  <link rel="stylesheet" href="{{ asset('public/dashboard/plugins/fullcalendar/main.css') }}">
+ <link rel="stylesheet" href="{{ asset('public/dashboard/plugins/ekko-lightbox/ekko-lightbox.css') }}">
+ <link rel="stylesheet" href="{{ asset('public/dashboard/plugins/overlayScrollbars/css/OverlayScrollbars.min.css') }}">
+
  <!-- Theme style -->
  @if (getCurrentLanguage() == 'ar')
      <link rel="stylesheet" href="{{ asset('public/dashboard/dist/css/admintle.rtl.min.css') }}">
