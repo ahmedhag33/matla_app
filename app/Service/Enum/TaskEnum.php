@@ -33,6 +33,15 @@ enum TaskEnum: string
             self::COMPLETED => '#07224F',
         };
     }
+    public function icon()
+    {
+        return match ($this) {
+            self::PENDING => '<i class="fas fa-clock mr-1"></i>', // Replace with actual icon class or path
+            self::IN_PROGRESS => '<i class="fas fa-spinner mr-1"></i>', // Replace with actual icon class or path
+            self::COMPLETED => '<i class="fas fa-eye mr-1"></i>', // Replace with actual icon class or path
+        };
+    }
+
     /** Get the array for select input.
      *
      * @return array
@@ -49,7 +58,12 @@ enum TaskEnum: string
     public static function options(): array
     {
         return array_map(
-            fn(self $case) => ['status' => $case->value, 'label' => $case->label(), 'color' => $case->color()],
+            fn(self $case) => [
+                'status' => $case->value,
+                'label' => $case->label(),
+                'color' => $case->color(),
+                'icon' => $case->icon()
+            ],
             self::cases()
         );
     }

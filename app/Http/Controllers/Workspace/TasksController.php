@@ -364,6 +364,8 @@ class TasksController extends Controller
                 'status' => $status['status'],
                 'label' => $status['label'],
                 'color' => $status['color'],
+                'icon' => $status['icon'] ?? '',
+                'count' => isset($tasksProgress[$status['status']]) ? count($tasksProgress[$status['status']]) : 0,
                 'items' => $tasksProgress[$status['status']] ?? collect(),
             ];
         })->toArray();

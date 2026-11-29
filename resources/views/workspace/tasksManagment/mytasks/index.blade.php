@@ -62,12 +62,13 @@
            border-bottom: 3px solid {{ $task['color'] }};">
 
                                                                     <h3 class="card-title font-weight-bold">
+                                                                        {!! $task['icon'] ?? '' !!}
                                                                         {{ $task['label'] }}
                                                                     </h3>
 
                                                                     <span class="badge float-right"
                                                                         style="background: white; color: {{ $task['color'] }}">
-                                                                        3
+                                                                        {{ $task['count'] }}
                                                                     </span>
                                                                 </div>
                                                                 <div class="card-body">
@@ -91,19 +92,25 @@
                                                                                     <i class="far fa-calendar-alt"></i>
                                                                                     {{ $item['due_at_formatted'] }}
                                                                                 </small>
+                                                                                <br>
+                                                                                <small class="text-muted">
+                                                                                    <i class="fas fa-tv mr-1"></i>
+                                                                                    {{ $item['episode']['title'] . '-' . $item['episode']['program']['name'] ?? '' }}
+                                                                                </small>
                                                                             </div>
-                                                                            <div class="card-footer" style="background-color: {{ $task['color'] }} !important;
+                                                                            <div class="card-footer"
+                                                                                style="background-color: {{ $task['color'] }} !important;
                color: #fff;
                border-bottom: 3px solid {{ $task['color'] }};">
-                                                                                    <small class="text-muted">
-                                                                                        {!! $item['priority_formatted'] !!}
-                                                                                    </small>
-                                                                                </div>
-                                                                            </div>
-     @endforeach
+                                                                                <small class="text-muted">
+                                                                                    {!! $item['priority_formatted'] !!}
+                                                                                </small>
                                                                             </div>
                                                                         </div>
+                                                                    @endforeach
                                                                 </div>
+                                                            </div>
+                                                        </div>
                                                     @endforeach
                                                 </div>
                                             </div>
