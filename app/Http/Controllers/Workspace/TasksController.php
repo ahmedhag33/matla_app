@@ -354,8 +354,21 @@ class TasksController extends Controller
                 'allDay' => true
             ];
         });
+        // Get the list of task statuses for the view.
+        $tasksStatus = tasksStatus();
+        // Get the progress of tasks grouped by their status.
+        $tasksProgress = collect($query->get()->groupBy(fn($task) => $task->status))->toArray();
+        // Prepare the task Kanban structure based on task statuses and progress.
+        $taskKanban = collect($tasksStatus)->map(function ($status) use ($tasksProgress) {
+            return [
+                'status' => $status['status'],
+                'label' => $status['label'],
+                'color' => $status['color'],
+                'items' => $tasksProgress[$status['status']] ?? collect(),
+            ];
+        })->toArray();
         // Return the view for the "My Tasks" page with the calendar and task details.
-        return view('workspace.tasksManagment.mytasks.index', compact('taskCalendar', 'taskDetail', 'taskSlug'));
+        return view('workspace.tasksManagment.mytasks.index', compact('taskCalendar', 'taskDetail', 'taskSlug', 'taskKanban'));
     }
 
 }

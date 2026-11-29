@@ -110,3 +110,10 @@
 #task-calendar .fc-toolbar .btn-primary:focus {
     box-shadow: none !important;
 }
+
+@media (min-width: 768px) {
+    #task-list .matla-kanban .row>[class*="col-md-"] {
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+}

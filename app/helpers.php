@@ -7,6 +7,7 @@ use App\Service\Enum\BroadcastMode;
 use App\Service\Enum\BroadcastSchedule;
 use App\Service\Enum\ProgramStatus;
 use App\Service\Enum\SegmentType;
+use App\Service\Enum\TaskEnum;
 use App\Service\Secure\PasswordGenerator;
 use Carbon\Carbon;
 use GuzzleHttp\Client;
@@ -848,5 +849,31 @@ if (!function_exists('requirementTypes')) {
             'documented_sources' => __('documented sources'),
             'supporting_images' => __('supporting images'),
         ];
+    }
+}
+if (!function_exists('tasksStatusToArray')) {
+    /**
+     * Get the list of task statuses.
+     *
+     * @return array
+     */
+    function tasksStatusToArray(): array
+    {
+        return [
+            TaskEnum::PENDING->value => __('Pending'),
+            TaskEnum::IN_PROGRESS->value => __('In Progress'),
+            TaskEnum::COMPLETED->value => __('Completed'),
+        ];
+    }
+}
+if (!function_exists('tasksStatus')) {
+    /**
+     * Get the list of tasks.
+     *
+     * @return array
+     */
+    function tasksStatus(): array
+    {
+       return TaskEnum::options();
     }
 }

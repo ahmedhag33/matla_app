@@ -41,8 +41,79 @@
                             <!-- /.card -->
                         </div>
                     </div>
+
                     <div class="tab-pane fade" id="task-list" role="tabpanel">
-                        <h1>{{ __('Task List') }}</h1>
+
+                        <div class="col-md-12">
+                            <div class="card card-matla">
+                                <div class="card-body p-0">
+
+                                    <div class="matla-kanban">
+                                        <section class="content pb-3">
+                                            <div class="container-fluid w-100">
+                                                <div class="row w-100 mx-0">
+                                                    <!-- Pending -->
+                                                    @foreach ($taskKanban as $task)
+                                                        <div class="col-12 col-md-4">
+                                                            <div class="card card-row">
+                                                                <div class="card-header"
+                                                                    style="background-color: {{ $task['color'] }} !important;
+           color: #fff;
+           border-bottom: 3px solid {{ $task['color'] }};">
+
+                                                                    <h3 class="card-title font-weight-bold">
+                                                                        {{ $task['label'] }}
+                                                                    </h3>
+
+                                                                    <span class="badge float-right"
+                                                                        style="background: white; color: {{ $task['color'] }}">
+                                                                        3
+                                                                    </span>
+                                                                </div>
+                                                                <div class="card-body">
+                                                                    @foreach ($task['items'] as $item)
+                                                                        <div class="card card-outline mb-3"
+                                                                            style="border-top:2px solid {{ $task['color'] }}">
+                                                                            <div class="card-header"
+                                                                                style="background-color: {{ $task['color'] }} !important;
+               color: #fff;
+               border-bottom: 3px solid {{ $task['color'] }};">
+                                                                                <h5 class="card-title font-weight-bold">
+                                                                                    {{ $item['title'] }}
+                                                                                </h5>
+                                                                                <div class="card-tools">
+                                                                                    {!! $item['content_string'] !!}
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="card-body">
+                                                                                <p>{!! $item['description'] !!}</p>
+                                                                                <small class="text-muted">
+                                                                                    <i class="far fa-calendar-alt"></i>
+                                                                                    {{ $item['due_at_formatted'] }}
+                                                                                </small>
+                                                                            </div>
+                                                                            <div class="card-footer" style="background-color: {{ $task['color'] }} !important;
+               color: #fff;
+               border-bottom: 3px solid {{ $task['color'] }};">
+                                                                                    <small class="text-muted">
+                                                                                        {!! $item['priority_formatted'] !!}
+                                                                                    </small>
+                                                                                </div>
+                                                                            </div>
+     @endforeach
+                                                                            </div>
+                                                                        </div>
+                                                                </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </section>
