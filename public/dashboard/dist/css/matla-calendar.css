@@ -117,3 +117,8 @@
         max-width: 33.333333%;
     }
 }
+
+.matla-kanban .card-row {
+    max-height: 400px;
+    overflow-y: auto;
+}
