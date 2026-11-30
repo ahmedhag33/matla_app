@@ -89,5 +89,6 @@ class Kernel extends HttpKernel
         'check-member-workspace' => \App\Http\Middleware\Workspace\CheckMemberWorkspace::class,
         'check-member-permission' => \App\Http\Middleware\Workspace\CheckMemberPermmision::class,
         'check-member-in-program-team' => \App\Http\Middleware\Workspace\CkeckMemberInProgramTeam::class,
+        'redirect-with-task-tab' => \App\Http\Middleware\Workspace\RedirectWithTaskTab::class,
     ];
 }

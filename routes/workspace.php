@@ -184,6 +184,6 @@ Route::prefix('{slug}/workspace')->middleware(['member-not-authenticate', 'membe
             ->middleware('check-member-permission:delete-task');
         // add route to display the "My Tasks" page
         Route::get('/my-tasks', 'myTasks')->name('workspace.tasks.my-tasks')
-            ->middleware('check-member-permission:my-tasks');
+            ->middleware(['redirect-with-task-tab', 'check-member-permission:my-tasks']);
     });
 });

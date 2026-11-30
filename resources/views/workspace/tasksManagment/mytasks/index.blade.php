@@ -22,14 +22,19 @@
             <section class="matla-program-content">
                 <div class="matla-tabs-header">
                     <ul class="nav nav-pills matla-program-tabs" role="tablist">
-                        <li class="nav-item"><a class="nav-link active" href="#calendar" data-toggle="tab" role="tab"><i
+                        <li class="nav-item"><a
+                                class="nav-link {{ $taskTab == 'calendar' ? 'active' : '' }} select-type-task"
+                                href="#calendar" data-task-type="calendar" data-toggle="tab" role="tab"><i
                                     class="fas fa-calendar"></i>{{ __('Calendar') }}</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#task-list" data-toggle="tab" role="tab"><i
+                        <li class="nav-item"><a
+                                class="nav-link {{ $taskTab == 'task-list' ? 'active' : '' }} select-type-task"
+                                href="#task-list" data-task-type="task-list" data-toggle="tab" role="tab"><i
                                     class="fas fa-list"></i>{{ __('Task List') }}</a></li>
                     </ul>
                 </div>
                 <div class="tab-content matla-program-tab-content">
-                    <div class="tab-pane fade show active" id="calendar" role="tabpanel">
+                    <div class="tab-pane fade show {{ $taskTab == 'calendar' ? 'active' : '' }}" id="calendar"
+                        role="tabpanel">
                         <div class="col-md-12">
                             <div class="card card-matla">
                                 <div class="card-body p-0">
@@ -42,7 +47,8 @@
                         </div>
                     </div>
 
-                    <div class="tab-pane fade" id="task-list" role="tabpanel">
+                    <div class="tab-pane fade show {{ $taskTab == 'task-list' ? 'active' : '' }}" id="task-list"
+                        role="tabpanel">
 
                         <div class="col-md-12">
                             <div class="card card-matla">
@@ -181,7 +187,8 @@
                             'X-Requested-With': 'XMLHttpRequest'
                         },
                         data: {
-                            task_slug: taskSlug
+                            task_slug: taskSlug,
+                            task_tab: '{{ $taskTab }}'
                         },
                         success: function(response) {
                             console.log(response);
@@ -202,6 +209,12 @@
             $(document).on('click', '.close-details-task', function(e) {
                 let newUrl = new URL(window.location.href);
                 newUrl.searchParams.delete('task_slug');
+                history.pushState(null, '', newUrl);
+            });
+            $(document).on('click', '.select-type-task', function(e) {
+                let taskType = $(this).data('task-type');
+                let newUrl = new URL(window.location.href);
+                newUrl.searchParams.set('task_tab', taskType);
                 history.pushState(null, '', newUrl);
             });
         });

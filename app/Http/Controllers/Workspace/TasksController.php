@@ -315,6 +315,8 @@ class TasksController extends Controller
 
     public function myTasks()
     {
+        $taskTab = request()->input('task_tab') ?? 'calendar';
+        // Set the default task tab if not provided in the request.
         $taskDetail = null;
         // Retrieve the task slug from the request.
         $taskSlug = request()->input('task_slug');
@@ -370,7 +372,13 @@ class TasksController extends Controller
             ];
         })->toArray();
         // Return the view for the "My Tasks" page with the calendar and task details.
-        return view('workspace.tasksManagment.mytasks.index', compact('taskCalendar', 'taskDetail', 'taskSlug', 'taskKanban'));
+        return view('workspace.tasksManagment.mytasks.index', compact(
+            'taskCalendar',
+            'taskDetail',
+            'taskSlug',
+            'taskKanban',
+            'taskTab'
+        ));
     }
 
 }
