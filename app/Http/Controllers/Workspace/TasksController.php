@@ -11,7 +11,6 @@ use App\Models\Episode;
 use App\Models\Member;
 use App\Models\Program;
 use App\Models\Segments;
-use App\Models\TaskHistory;
 use App\Models\Tasks;
 use App\Service\Base\JsonAPIMessages;
 use App\Service\Enum\HttpStatusCode;
@@ -405,8 +404,7 @@ class TasksController extends Controller
             runTransaction(function () use ($task, $status) {
                 $task->update(['status' => $status]);
                 // Record the task status change in the task history.
-                TaskHistory::create([
-                    'task_id' => $task->id,
+                $task->histories()->create([
                     'status' => $status,
                 ]);
             });
