@@ -8,6 +8,15 @@ enum TaskEnum: string
     case IN_PROGRESS = 'in_progress';
     case COMPLETED = 'completed';
     /**
+     * Get an array of all task enum values.
+     *
+     * @return array
+     */
+    public static function toArray()
+    {
+        return array_map(fn(self $case) => $case->value, self::cases());
+    }
+    /**
      * Get the label for the task status.
      *
      * @return string
