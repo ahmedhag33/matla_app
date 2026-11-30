@@ -46,7 +46,9 @@
                             <!-- /.card -->
                         </div>
                     </div>
-
+                    <div id="task-list-loading" class="spinner-grow text-dark" role="status" style="display: none;">
+                        <span class="sr-only">Loading...</span>
+                    </div>
                     <div class="tab-pane fade show {{ $taskTab == 'task-list' ? 'active' : '' }}" id="task-list"
                         role="tabpanel">
 
@@ -261,6 +263,14 @@
                             task_id: taskId,
                             status: status,
                             _token: "{{ csrf_token() }}"
+                        },
+                        beforeSend: function() {
+                            $('#task-list-loading').show();
+                            $('#task-list').hide();
+                        },
+                        complete: function() {
+                            $('#task-list-loading').hide();
+                            $('#task-list').show();
                         },
                         success: function(response) {
                             window.location.href = response.url;
