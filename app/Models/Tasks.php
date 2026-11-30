@@ -152,6 +152,15 @@ class Tasks extends Model
         return $this->belongsTo(Segments::class, 'segment_id');
     }
     /**
+     * The task histories associated with the task.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function histories()
+    {
+        return $this->hasMany(TaskHistory::class, 'task_id');
+    }
+    /**
      * Scope a query to only include tasks assigned to the currently authenticated member.
      *
      * @param  Builder $query
