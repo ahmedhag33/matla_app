@@ -60,7 +60,8 @@
                                                 <div class="row w-100 mx-0">
                                                     <!-- Pending -->
                                                     @foreach ($taskKanban as $task)
-                                                        <div class="col-12 col-md-4">
+                                                        <div class="col-12 col-md-4 task-column"
+                                                            data-task-status="{{ $task['status'] }}">
                                                             <div class="card card-row">
                                                                 <div class="card-header"
                                                                     style="background-color: {{ $task['color'] }} !important;
@@ -77,43 +78,65 @@
                                                                         {{ $task['count'] }}
                                                                     </span>
                                                                 </div>
-                                                                <div class="card-body">
+                                                                <div class="card-body task-column-body">
+
                                                                     @foreach ($task['items'] as $item)
-                                                                        <div class="card card-outline mb-3"
+                                                                        <div class="card card-outline mb-3 task-card"
+                                                                            data-task-id="{{ $item['id'] }}"
                                                                             style="border-top:2px solid {{ $task['color'] }}">
+
                                                                             <div class="card-header"
                                                                                 style="background-color: {{ $task['color'] }} !important;
-               color: #fff;
-               border-bottom: 3px solid {{ $task['color'] }};">
+                color: #fff;
+                border-bottom: 3px solid {{ $task['color'] }};">
+
                                                                                 <h5 class="card-title font-weight-bold">
+
+                                                                                    <i class="fas fa-grip-vertical drag-handle mr-2"
+                                                                                        style="cursor: move;"></i>
+
                                                                                     {{ $item['title'] }}
+
                                                                                 </h5>
+
                                                                                 <div class="card-tools">
                                                                                     {!! $item['content_string'] !!}
                                                                                 </div>
+
                                                                             </div>
+
                                                                             <div class="card-body">
+
                                                                                 <p>{!! $item['description'] !!}</p>
+
                                                                                 <small class="text-muted">
                                                                                     <i class="far fa-calendar-alt"></i>
                                                                                     {{ $item['due_at_formatted'] }}
                                                                                 </small>
+
                                                                                 <br>
+
                                                                                 <small class="text-muted">
                                                                                     <i class="fas fa-tv mr-1"></i>
                                                                                     {{ $item['episode']['title'] . '-' . $item['episode']['program']['name'] ?? '' }}
                                                                                 </small>
+
                                                                             </div>
+
                                                                             <div class="card-footer"
                                                                                 style="background-color: {{ $task['color'] }} !important;
-               color: #fff;
-               border-bottom: 3px solid {{ $task['color'] }};">
-                                                                                <small class="text-muted">
+                color: #fff;
+                border-bottom: 3px solid {{ $task['color'] }};">
+
+                                                                                <small>
                                                                                     {!! $item['priority_formatted'] !!}
                                                                                 </small>
+
                                                                             </div>
+
                                                                         </div>
                                                                     @endforeach
+
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -152,6 +175,7 @@
             var m = date.getMonth();
             var y = date.getFullYear();
             var calendarEl = document.getElementById('task-calendar');
+            var container = document.querySelector('.task-column-body');
             var calendar = new Calendar(calendarEl, {
                 locale: '{{ app()->getLocale() }}',
                 headerToolbar: {
@@ -216,6 +240,25 @@
                 let newUrl = new URL(window.location.href);
                 newUrl.searchParams.set('task_tab', taskType);
                 history.pushState(null, '', newUrl);
+            });
+            $('.task-column-body').sortable({
+                connectWith: '.task-column-body',
+                items: '> .task-card',
+                handle: '.drag-handle',
+                placeholder: 'task-card-placeholder',
+                forcePlaceholderSize: true,
+                tolerance: 'pointer',
+                cursor: 'move',
+
+                receive: function(event, ui) {
+                    let taskId = ui.item.data('task-id');
+                    let status = $(this)
+                        .closest('.task-column')
+                        .data('task-status');
+
+                    console.log('Task:', taskId);
+                    console.log('New Status:', status);
+                }
             });
         });
     </script>
