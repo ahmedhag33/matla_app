@@ -1453,5 +1453,7 @@
     "supporting images": "صور أو لقطات داعمة",
     "Requirements": "المتطلبات",
     "Calendar": "التقويم",
-    "Task List": "قائمة المهام"
+    "Task List": "قائمة المهام",
+    "Task Updated By": "تم تحديث المهمة بواسطة",
+    "Task status updated successfully": "تم تحديث حالة المهمة بنجاح"
 }

@@ -249,17 +249,33 @@
                 forcePlaceholderSize: true,
                 tolerance: 'pointer',
                 cursor: 'move',
-
                 receive: function(event, ui) {
                     let taskId = ui.item.data('task-id');
                     let status = $(this)
                         .closest('.task-column')
                         .data('task-status');
-
-                    console.log('Task:', taskId);
-                    console.log('New Status:', status);
+                    $.ajax({
+                        url: '{{ routeWorkspace('workspace.tasks.update-status') }}',
+                        type: 'post',
+                        data: {
+                            task_id: taskId,
+                            status: status,
+                            _token: "{{ csrf_token() }}"
+                        },
+                        success: function(response) {
+                            window.location.href = response.url;
+                        },
+                        error: function() {
+                            toastr.error('Unable to update task status');
+                        }
+                    });
                 }
             });
         });
     </script>
+    @if (session()->has('success-update-task'))
+        <script>
+            toastr.success('{{ session('success-update-task') }}');
+        </script>
+    @endif
 @endsection

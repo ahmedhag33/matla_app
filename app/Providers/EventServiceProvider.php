@@ -7,6 +7,8 @@ use App\Events\Workspace\EpisodeUpdated;
 use App\Events\Workspace\NotfiyAcceptToWorkspace;
 use App\Events\Workspace\NotifyToMemberTask;
 use App\Listeners\Workspace\NotifyToMemberTaskListener;
+use App\Events\Workspace\NotifyUpdateTaskStatus;
+use App\Listeners\Workspace\NotifyUpdateTaskStatusListener;
 use App\Events\Workspace\ProgramCreated;
 use App\Events\Workspace\ProgramMemberCreated;
 use App\Events\Workspace\ProgramMemberDeleted;
@@ -55,8 +57,11 @@ class EventServiceProvider extends ServiceProvider
             EpisodeUpdatedNotify::class,
         ],
         NotifyToMemberTask::class => [
-           NotifyToMemberTaskListener::class,
-        ]
+            NotifyToMemberTaskListener::class,
+        ],
+        NotifyUpdateTaskStatus::class => [
+            NotifyUpdateTaskStatusListener::class,
+        ],
     ];
 
     /**

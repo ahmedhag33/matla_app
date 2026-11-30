@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Workspace;
 
 use App\Events\Workspace\NotifyToMemberTask;
+use App\Events\Workspace\NotifyUpdateTaskStatus;
 use App\Exceptions\DatabaseException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Workspace\TaskRequest;
@@ -10,6 +11,7 @@ use App\Models\Episode;
 use App\Models\Member;
 use App\Models\Program;
 use App\Models\Segments;
+use App\Models\TaskHistory;
 use App\Models\Tasks;
 use App\Service\Base\JsonAPIMessages;
 use App\Service\Enum\HttpStatusCode;
@@ -380,5 +382,55 @@ class TasksController extends Controller
             'taskTab'
         ));
     }
-
+    /**
+     * Update the status of a task.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \InvalidArgumentException
+     */
+    public function updateTaskStatus(Request $request)
+    {
+        try {
+            $taskId = $request->input('task_id');
+            // Retrieve the task based on the provided task ID.
+            $task = Tasks::findOrFail($taskId);
+            // set the new status for the task
+            $status = $request->input('status');
+            // Validate the provided status against the allowed task statuses.
+            if (!in_array($status, TaskEnum::toArray())) {
+                throw new \InvalidArgumentException('Invalid task status.');
+            }
+            // Update the task status within a database transaction.
+            runTransaction(function () use ($task, $status) {
+                $task->update(['status' => $status]);
+                // Record the task status change in the task history.
+                TaskHistory::create([
+                    'task_id' => $task->id,
+                    'status' => $status,
+                ]);
+            });
+            // Notify relevant parties about the task status update.
+            event(new NotifyUpdateTaskStatus(
+                $task->id,
+                $task->slug,
+                $task->created_by,
+                current_workspace()->id,
+                current_workspace()->slug,
+                auth()->guard('member')->user()->name
+            ));
+            // Flash a success message to the session.
+            session()->flash('success-update-task', __('Task status updated successfully'));
+            // Return a JSON response indicating the task status update was successful.
+            return $this->returnData([
+                'error' => false,
+                'message' => __('Task status updated successfully'),
+                'url' => routeWorkspace('workspace.tasks.my-tasks', ['task_tab' => 'task-list'])
+            ]);
+        } catch (\InvalidArgumentException $e) {
+            return $this->errorException($e->getCode(), $e->getMessage());
+        } catch (\Exception $e) {
+            return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, $e->getMessage());
+        }
+    }
 }

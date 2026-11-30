@@ -185,5 +185,8 @@ Route::prefix('{slug}/workspace')->middleware(['member-not-authenticate', 'membe
         // add route to display the "My Tasks" page
         Route::get('/my-tasks', 'myTasks')->name('workspace.tasks.my-tasks')
             ->middleware(['redirect-with-task-tab', 'check-member-permission:my-tasks']);
+        // add route to update the status of a task
+        Route::post('/update-status', 'updateTaskStatus')->name('workspace.tasks.update-status')
+            ->middleware('check-member-permission:my-tasks');
     });
 });
