@@ -48,7 +48,7 @@ class Program extends Model
      *
      * @var array
      */
-    protected $appends = ['default_hours', 'default_minutes','status_attribute'];
+    protected $appends = ['default_hours', 'default_minutes', 'status_attribute'];
     /**
      * Get a custom description for an activity log entry.
      *
@@ -224,7 +224,7 @@ class Program extends Model
             get: fn() => create_duration_in_hours_and_minutes_to_array($this->default_duration_minutes)['minutes'],
         );
     }
-      /**
+    /**
      * Get the created_at attribute value.
      *
      * @return Attribute
