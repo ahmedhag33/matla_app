@@ -30,8 +30,8 @@ class News extends Model
         'image_path',
         'image_attachment',
         'status',
-        'create_by',
-        'update_by',
+        'created_by',
+        'updated_by',
         'published_at',
     ];
     /**
@@ -57,7 +57,7 @@ class News extends Model
         static::creating(function ($news) {
             // Set the create_by field to the currently authenticated member's ID if available
             if (auth()->guard('members')->check()) {
-                $news->create_by = auth()->guard('members')->user()->id;
+                $news->created_by = auth()->guard('members')->user()->id;
             }
             // Set the workspace_id field to the current workspace's ID
             $news->workspace_id = current_workspace()->id;
@@ -65,7 +65,7 @@ class News extends Model
         // Automatically set the update_by field
         static::updating(function ($news) {
             if (auth()->guard('members')->check()) {
-                $news->update_by = auth()->guard('members')->user()->id;
+                $news->updated_by = auth()->guard('members')->user()->id;
             }
         });
     }
@@ -87,7 +87,7 @@ class News extends Model
      */
     public function author()
     {
-        return $this->belongsTo(Member::class, 'create_by');
+        return $this->belongsTo(Member::class, 'created_by');
     }
     /**
      * Get the updater of the news.
@@ -96,7 +96,7 @@ class News extends Model
      */
     public function updater()
     {
-        return $this->belongsTo(Member::class, 'update_by');
+        return $this->belongsTo(Member::class, 'updated_by');
     }
     /**
      * Get the task associated with the news.
