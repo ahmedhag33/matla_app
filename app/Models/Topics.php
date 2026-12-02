@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use App\Service\Enum\Crud;
 use App\Service\Enum\NewsStatus;
 use App\Service\Layouts\GenralStatus;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use App\Service\Database\LogsActivity;
 
 class Topics extends Model
 {
-     use GenralStatus;
+    use GenralStatus , LogsActivity;
     /**
      * The table associated with the model.
      *
@@ -80,6 +82,25 @@ class Topics extends Model
         'updated_at' => 'datetime',
     ];
     /**
+     * Get a custom description for an activity log entry.
+     *
+     * Default hook that returns null, meaning no custom description.
+     * Override it in a model to return a readable message for a given
+     * action (e.g. "created", "updated", "deleted").
+     *
+     * @param  string  $action  The action being logged.
+     * @return string|null      The description, or null to use none.
+     */
+    protected function getActivityDescription(string $action): ?string
+    {
+        return match ($action) {
+            Crud::CREATE->value => __('New Topic Created'),
+            Crud::UPDATE->value => __('Topic Updated'),
+            Crud::DELETE->value => __('Topic Deleted'),
+            default => null,
+        };
+    }
+    /**
      * Get the author of the topic.
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -105,6 +126,15 @@ class Topics extends Model
     public function task()
     {
         return $this->morphOne(Tasks::class, 'content');
+    }
+    /**
+     * Get the sources associated with the topic.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function sources()
+    {
+        return $this->morphMany(Sources::class, 'sourceable');
     }
     /**
      * Get the created_at attribute value.

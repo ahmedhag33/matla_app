@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Service\Database\LogsActivity;
+use App\Service\Enum\Crud;
 use App\Service\Enum\NewsStatus;
 use App\Service\Layouts\GenralStatus;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Researchs extends Model
 {
-    use GenralStatus;
+    use GenralStatus, LogsActivity;
     /**
      * The table associated with the model.
      *
@@ -44,6 +46,25 @@ class Researchs extends Model
         'published_at_formatted',
         'status_to_string'
     ];
+    /**
+     * Get a custom description for an activity log entry.
+     *
+     * Default hook that returns null, meaning no custom description.
+     * Override it in a model to return a readable message for a given
+     * action (e.g. "created", "updated", "deleted").
+     *
+     * @param  string  $action  The action being logged.
+     * @return string|null      The description, or null to use none.
+     */
+    protected function getActivityDescription(string $action): ?string
+    {
+        return match ($action) {
+            Crud::CREATE->value => __('New Research Created'),
+            Crud::UPDATE->value => __('Research Updated'),
+            Crud::DELETE->value => __('Research Deleted'),
+            default => null,
+        };
+    }
     /**
      * The "booting" method of the model.
      *
@@ -80,7 +101,7 @@ class Researchs extends Model
         'updated_at' => 'datetime',
     ];
     /**
-     * Get the author of the topic.
+     * Get the author of the research.
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
@@ -105,6 +126,15 @@ class Researchs extends Model
     public function task()
     {
         return $this->morphOne(Tasks::class, 'content');
+    }
+    /**
+     * Get the sources associated with the research.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function sources()
+    {
+        return $this->morphMany(Sources::class, 'sourceable');
     }
     /**
      * Get the created_at attribute value.

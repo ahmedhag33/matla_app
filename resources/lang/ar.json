@@ -1459,5 +1459,14 @@
     "in_review": "قيد المراجعة",
     "edited": "تم التعديل",
     "published": "منشور",
-    "archived": "مؤرشف"
+    "archived": "مؤرشف",
+    "New News Created": "تم إنشاء خبر جديد",
+    "News Updated": "تم تحديث الخبر",
+    "News Deleted": "تم حذف الخبر",
+    "New Topic Created": "تم إنشاء موضوع جديد",
+    "Topic Updated": "تم تحديث الموضوع",
+    "Topic Deleted": "تم حذف الموضوع",
+    "New Research Created": "تم إنشاء بحث جديد",
+    "Research Updated": "تم تحديث البحث",
+    "Research Deleted": "تم حذف البحث"
 }
