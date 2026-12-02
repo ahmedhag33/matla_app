@@ -161,6 +161,15 @@ class Tasks extends Model
         return $this->hasMany(TaskHistory::class, 'task_id');
     }
     /**
+     * The content associated with the task.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphTo
+     */
+    public function content()
+    {
+        return $this->morphTo();
+    }
+    /**
      * Scope a query to only include tasks assigned to the currently authenticated member.
      *
      * @param  Builder $query

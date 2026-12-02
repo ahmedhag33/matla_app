@@ -3,11 +3,14 @@
 namespace App\Models;
 
 use App\Models\Member;
+use App\Service\Enum\NewsStatus;
+use App\Service\Layouts\GenralStatus;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class News extends Model
 {
+    use GenralStatus;
     /**
      * The table associated with the model.
      *
@@ -30,6 +33,17 @@ class News extends Model
         'create_by',
         'update_by',
         'published_at',
+    ];
+    /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array
+     */
+    protected $appends = [
+        'created_at_formatted',
+        'updated_at_formatted',
+        'published_at_formatted',
+        'status_to_string'
     ];
     /**
      * The "booting" method of the model.
@@ -84,7 +98,16 @@ class News extends Model
     {
         return $this->belongsTo(Member::class, 'update_by');
     }
-      /**
+    /**
+     * Get the task associated with the news.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphOne
+     */
+    public function task()
+    {
+        return $this->morphOne(Tasks::class, 'content');
+    }
+    /**
      * Get the created_at attribute value.
      *
      * @return Attribute
@@ -118,6 +141,24 @@ class News extends Model
         return Attribute::make(
             get: fn() => $this->published_at->locale('ar')->translatedFormat('l j F Y')
                 . '  ' . timeFormat($this->published_at),
+        );
+    }
+    /**
+     * Interact with the status attribute.
+     *
+     * @return Attribute
+     */
+    public function statusToString(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => match ($this->status) {
+                NewsStatus::IN_REVIEW->value => $this->span('warning', __('in_review')),
+                NewsStatus::APPROVED->value => $this->span('success', __('approved')),
+                NewsStatus::EDITED->value => $this->span('info', __('edited')),
+                NewsStatus::PUBLISHED->value => $this->span('primary', __('published')),
+                NewsStatus::ARCHIVED->value => $this->span('secondary', __('archived')),
+                default => $this->status,
+            },
         );
     }
 }

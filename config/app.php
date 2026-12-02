@@ -176,6 +176,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\SettingServiceProvider::class,
         App\Providers\ValidationServiceProvider::class,
+        App\Providers\MorphServiceProvider::class,
     ],
 
     /*

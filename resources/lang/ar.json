@@ -1455,5 +1455,9 @@
     "Calendar": "التقويم",
     "Task List": "قائمة المهام",
     "Task Updated By": "تم تحديث المهمة بواسطة",
-    "Task status updated successfully": "تم تحديث حالة المهمة بنجاح"
+    "Task status updated successfully": "تم تحديث حالة المهمة بنجاح",
+    "in_review": "قيد المراجعة",
+    "edited": "تم التعديل",
+    "published": "منشور",
+    "archived": "مؤرشف"
 }
