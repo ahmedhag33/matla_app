@@ -8,6 +8,7 @@ use App\Http\Controllers\Workspace\EpisodeController;
 use App\Http\Controllers\Workspace\HomeController;
 use App\Http\Controllers\Workspace\InventionController;
 use App\Http\Controllers\Workspace\MemberController;
+use App\Http\Controllers\Workspace\NewsController;
 use App\Http\Controllers\Workspace\ProgramController;
 use App\Http\Controllers\Workspace\SegmentController;
 use App\Http\Controllers\Workspace\TasksController;
@@ -188,5 +189,10 @@ Route::prefix('{slug}/workspace')->middleware(['member-not-authenticate', 'membe
         // add route to update the status of a task
         Route::post('/update-status', 'updateTaskStatus')->name('workspace.tasks.update-status')
             ->middleware('check-member-permission:my-tasks');
+    });
+    Route::prefix('news')->controller(NewsController::class)->group(function () {
+        // add route to display the list of news
+        Route::get('/', 'index')->name('workspace.news.index')
+            ->middleware('check-member-permission:view-news');
     });
 });

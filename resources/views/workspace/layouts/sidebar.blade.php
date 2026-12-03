@@ -116,7 +116,8 @@
                               @endif
                               @if (auth()->guard('member')->user()->hasPermission('my-tasks'))
                                   <li class="nav-item">
-                                      <a href="{{ routeWorkspace('workspace.tasks.my-tasks') }}" class="nav-link text-white">
+                                      <a href="{{ routeWorkspace('workspace.tasks.my-tasks') }}"
+                                          class="nav-link text-white">
                                           <img src="{{ asset('public/img/list-solid-full.svg') }}" alt="Programs"
                                               style="width: 30px;">
                                           <p>{{ __('My Tasks') }}</p>
@@ -139,7 +140,8 @@
                           <ul class="nav nav-treeview">
                               @if (auth()->guard('member')->user()->hasPermission('view-news'))
                                   <li class="nav-item">
-                                      <a href="" class="nav-link text-white">
+                                      <a href="{{ routeWorkspace('workspace.news.index') }}"
+                                          class="nav-link text-white">
                                           <img src="{{ asset('public/img/newspaper-solid-full.svg') }}" alt="News"
                                               style="width: 30px;">
                                           <p>{{ __('News') }}</p>
@@ -147,7 +149,7 @@
                                   </li>
                               @endif
                               @if (auth()->guard('member')->user()->hasPermission('import-news'))
-                                  <li class="nav-item">
+                                  <li class="nav-item" style="display: none;">
                                       <a href="" class="nav-link text-white">
                                           <img src="{{ asset('public/img/cloud-arrow-up-solid-full.svg') }}"
                                               alt="Import News" style="width: 30px;">
@@ -156,7 +158,7 @@
                                   </li>
                               @endif
                               @if (auth()->guard('member')->user()->hasPermission('news-service'))
-                                  <li class="nav-item">
+                                  <li class="nav-item" style="display: none;">
                                       <a href="" class="nav-link text-white">
                                           <img src="{{ asset('public/img/rss-solid-full.svg') }}" alt="News Service"
                                               style="width: 30px;">
