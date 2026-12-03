@@ -54,3 +54,12 @@
         </section>
     </div> <!-- End content-wrapper -->
 @endsection
+@section('script')
+    <script>
+        const $form = $('#add-news-form');
+        const panels = [''];
+        document.addEventListener('DOMContentLoaded', function() {
+            window.stepper = new Stepper(document.querySelector('.bs-stepper'));
+        });
+    </script>
+@endsection
