@@ -23,11 +23,13 @@
                         <div class="card">
                             <div class="card-header">
                                 <h3 class="card-title">
-                                    <button type="button" class="btn btn-matla" data-toggle="modal"
-                                        data-target="#add-invention">
-                                        <i class="fas fa-newspaper"></i>
-                                        {{ __('Add News') }}
-                                    </button>
+                                    @if (auth()->guard('member')->user()->hasPermission('add-news'))
+                                        <button type="button" class="btn btn-matla" data-toggle="modal"
+                                            data-target="#add-news">
+                                            <i class="fas fa-newspaper"></i>
+                                            {{ __('Add News') }}
+                                        </button>
+                                    @endif
                                 </h3>
                                 <div class="card-body">
                                     <section class="content">
@@ -36,7 +38,7 @@
                                             <div class="error-content">
                                                 <h3><i class="fas fa-newspaper"></i>
                                                     {{ __('No News Found') }}</h3>
-                                                    <p>{{ __('Manage news articles and updates.') }}</p>
+                                                <p>{{ __('Manage news articles and updates.') }}</p>
                                             </div>
                                             <!-- /.error-content -->
                                         </div>
@@ -48,6 +50,7 @@
                     </div>
                 </div>
             </div>
+            @include('workspace.news.add')
         </section>
     </div> <!-- End content-wrapper -->
 @endsection
