@@ -1480,5 +1480,8 @@
     "Enter News Title": "أدخل عنوان الخبر",
     "Enter News Summary": "أدخل ملخص الخبر",
     "News Content": "محتوى الخبر",
-    "Enter News Content": "أدخل محتوى الخبر"
+    "Enter News Content": "أدخل محتوى الخبر",
+    "Add File": "إضافة ملف",
+    "Start upload": "بدء التحميل",
+    "Cancel upload": "إلغاء التحميل"
 }

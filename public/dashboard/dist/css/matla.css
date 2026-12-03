@@ -356,3 +356,8 @@ a.btn-matla:hover {
     line-height: 1 !important;
     text-decoration: none !important;
 }
+.btn.btn-matla-file {
+    background-color: #17233C !important;
+    color: #fff !important;
+    border: 1px solid #17233C !important;
+}
