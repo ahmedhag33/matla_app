@@ -44,41 +44,9 @@
                         <form id="add-news-form">
                             @csrf
                             <div class="bs-stepper-content">
-                                <div id="content-and-details-part" class="content active" role="tabpanel"
-                                    aria-labelledby="content-and-details-part-trigger">
-                                    <h5>{{ __('Content And Details') }}</h5>
-                                    <div class="step-navigation">
-                                        <a class="btn btn-matla btn-next-step" data-step="1" onclick="stepper.next();">
-                                            <span>{{ __('Next') }}</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div id="recourses-part" class="content" role="tabpanel"
-                                    aria-labelledby="recourses-part-trigger">
-                                    <h5>{{ __('Recourses') }}</h5>
-                                    <div class="step-navigation">
-                                        <a class="btn btn-matla btn-next-step" data-step="2" onclick="stepper.next();">
-                                            <span>{{ __('Next') }}</span>
-                                        </a>
-                                        <a class="btn btn-matla btn-next-step" data-step="2"
-                                            onclick="stepper.previous();">
-                                            <span>{{ __('Previous') }}</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div id="attachments-part" class="content" role="tabpanel"
-                                    aria-labelledby="attachments-part-trigger">
-                                    <h5>{{ __('Attachments') }}</h5>
-                                    <div class="step-navigation">
-                                        <a class="btn btn-matla btn-next-step" data-step="3"
-                                            onclick="stepper.previous();">
-                                            <span>{{ __('Previous') }}</span>
-                                        </a>
-                                        <button type="submit" class="btn btn-matla btn-news-save">
-                                            {{ __('Save') }}
-                                        </button>
-                                    </div>
-                                </div>
+                                @include('workspace.news.forms.content-and-details-part')
+                                @include('workspace.news.forms.recourses-part')
+                                @include('workspace.news.forms.attachments-part')
                             </div>
                         </form>
                     </div>
