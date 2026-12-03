@@ -1474,5 +1474,11 @@
     "No News Found": "لا توجد أخبار",
     "Content And Details": "المحتوى والتفاصيل",
     "Recourses": "المصادر",
-    "Attachments": "المرفقات"
+    "Attachments": "المرفقات",
+    "News Title": "عنوان الخبر",
+    "News Summary": "ملخص الخبر",
+    "Enter News Title": "أدخل عنوان الخبر",
+    "Enter News Summary": "أدخل ملخص الخبر",
+    "News Content": "محتوى الخبر",
+    "Enter News Content": "أدخل محتوى الخبر"
 }

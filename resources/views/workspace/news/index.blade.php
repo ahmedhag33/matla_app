@@ -62,4 +62,9 @@
             window.stepper = new Stepper(document.querySelector('.bs-stepper'));
         });
     </script>
+    <script>
+        $(document).ready(function() {
+            $('#content').summernote();
+        });
+    </script>
 @endsection
