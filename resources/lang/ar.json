@@ -1468,5 +1468,8 @@
     "Topic Deleted": "تم حذف الموضوع",
     "New Research Created": "تم إنشاء بحث جديد",
     "Research Updated": "تم تحديث البحث",
-    "Research Deleted": "تم حذف البحث"
+    "Research Deleted": "تم حذف البحث",
+    "Manage news articles and updates.": "إدارة مقالات الأخبار والتحديثات",
+    "Add News": "إضافة خبر",
+    "No News Found": "لا توجد أخبار"
 }
