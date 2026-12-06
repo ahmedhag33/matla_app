@@ -16,7 +16,9 @@ class CheckWorkspaceStroageExit
      */
     public function handle(Request $request, Closure $next, $dir = null): Response
     {
-        $fullDir = (!is_null($dir)) ? 'public/workspace/' . $dir : 'public/workspace';
+        $baseDir = 'public/' . current_workspace()->slug;
+        // Determine the full directory path based on the optional $dir parameter
+        $fullDir = (!is_null($dir)) ? $baseDir . '/' . $dir : $baseDir;
         // Check if the workspace directory exists, if not create it
         if (!Storage::exists($fullDir)) {
             // Create the workspace directory if it doesn't exist
