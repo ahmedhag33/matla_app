@@ -90,5 +90,6 @@ class Kernel extends HttpKernel
         'check-member-permission' => \App\Http\Middleware\Workspace\CheckMemberPermmision::class,
         'check-member-in-program-team' => \App\Http\Middleware\Workspace\CkeckMemberInProgramTeam::class,
         'redirect-with-task-tab' => \App\Http\Middleware\Workspace\RedirectWithTaskTab::class,
+        'check-workspace-stroage-exit' => \App\Http\Middleware\Workspace\CheckWorkspaceStroageExit::class,
     ];
 }
