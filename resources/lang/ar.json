@@ -1483,5 +1483,8 @@
     "Enter News Content": "أدخل محتوى الخبر",
     "Add File": "إضافة ملف",
     "Start upload": "بدء التحميل",
-    "Cancel upload": "إلغاء التحميل"
+    "Cancel upload": "إلغاء التحميل",
+    "Source": "المصدر",
+    "Enter News Source": "أدخل مصدر الخبر",
+    "Enter Description Source": "أدخل وصف المصدر"
 }
