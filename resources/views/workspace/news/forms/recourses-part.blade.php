@@ -1,6 +1,17 @@
    <div id="recourses-part" class="content" role="tabpanel" aria-labelledby="recourses-part-trigger">
-       <table class="table">
-           <tbody data-repeater-list="0">
+       <div class="col-auto d-flex align-items-center">
+           <div class="btn-group">
+               <a class="btn btn-matla add-source">
+                   <i class="fas fa-plus"></i>
+               </a>
+               <a data-dz-remove class="btn btn-matla delete-source">
+                   <i class="fas fa-trash"></i>
+               </a>
+           </div>
+       </div>
+       <br>
+       <table class="table" data-repeater-list="0">
+           <tbody>
                <tr>
                    <th scope="row">{{ __('Source') }} <span class="text-danger">*</span></th>
                    <td>
@@ -14,7 +25,8 @@
                    <th scope="row">{{ __('Description') }}</th>
                    <td>
                        <div class="form-group">
-                           <textarea id="summary" name="sources[0][description]" placeholder="{{ __('Enter Description Source') }}" class="form-control"></textarea>
+                           <textarea id="summary" name="sources[0][description]" placeholder="{{ __('Enter Description Source') }}"
+                               class="form-control"></textarea>
                        </div>
                    </td>
                </tr>
