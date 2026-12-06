@@ -65,6 +65,70 @@
     <script>
         $(document).ready(function() {
             $('#content').summernote();
+            let i = 1;
+            // Add new source
+            $('.add-source').on('click', function() {
+                let newRow = `
+            <div class="source-item">
+
+                <div class="d-flex justify-content-end mb-2">
+                    <button type="button" class="btn btn-danger delete-source">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+
+                <table class="table source-table">
+                    <tbody>
+                        <tr>
+                            <th scope="row">
+                                {{ __('Source') }}
+                                <span class="text-danger">*</span>
+                            </th>
+                            <td>
+                                <div class="form-group">
+                                    <input type="text"
+                                        name="sources[${i}][title]"
+                                        class="details-input"
+                                        placeholder="{{ __('Enter News Source') }}">
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">{{ __('Description') }}</th>
+                            <td>
+                                <div class="form-group">
+                                    <textarea
+                                        name="sources[${i}][description]"
+                                        placeholder="{{ __('Enter Description Source') }}"
+                                        class="form-control"></textarea>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">{{ __('Url') }}</th>
+                            <td>
+                                <div class="form-group">
+                                    <input type="url"
+                                        name="sources[${i}][url]"
+                                        class="details-input">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        `;
+                $('#sources-container').append(newRow);
+
+                i++;
+            });
+            // Delete source (Delegated Event)
+            $('#sources-container').on('click', '.delete-source', function() {
+                $(this).closest('.source-item').remove();
+            });
         });
     </script>
     <script>
