@@ -91,5 +91,6 @@ class Kernel extends HttpKernel
         'check-member-in-program-team' => \App\Http\Middleware\Workspace\CkeckMemberInProgramTeam::class,
         'redirect-with-task-tab' => \App\Http\Middleware\Workspace\RedirectWithTaskTab::class,
         'check-workspace-stroage-exit' => \App\Http\Middleware\Workspace\CheckWorkspaceStroageExit::class,
+        'delete-dir-workspace-stroage-is-empty' => \App\Http\Middleware\Workspace\DeleteDirWorkspaceStroageIsEmpty::class,
     ];
 }

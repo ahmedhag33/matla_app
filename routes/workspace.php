@@ -193,6 +193,6 @@ Route::prefix('{slug}/workspace')->middleware(['member-not-authenticate', 'membe
     Route::prefix('news')->controller(NewsController::class)->group(function () {
         // add route to display the list of news
         Route::get('/', 'index')->name('workspace.news.index')
-            ->middleware(['check-member-permission:view-news', 'check-workspace-stroage-exit:news']);
+            ->middleware(['check-member-permission:view-news']);
     });
 });
