@@ -161,6 +161,25 @@
                 myDropzone.enqueueFile(file);
             };
         });
+        // runs for the trash button and for Cancel
+        myDropzone.on("removedfile", function(file) {
+            const fileName = file.previewElement.querySelector(".file-name").value;
+            console.log("removed:", fileName);
+            if (!fileName) return;
+
+            fetch("{{ routeWorkspace('workspace.news.destroy-file') }}", {
+                    method: "DELETE",
+                    headers: {
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        news_file: fileName
+                    })
+                })
+                .then(async res => console.log("delete:", res.status, await res.text()));
+        });
 
         // Top buttons
         document.querySelector("#actions .start").onclick = function(e) {

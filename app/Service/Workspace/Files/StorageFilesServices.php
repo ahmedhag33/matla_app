@@ -81,4 +81,31 @@ abstract class StorageFilesServices
             'url' => $disk->path($path),
         ]);
     }
+    /**
+     * Delete a file from the storage directory
+     *
+     * @param Request $request The HTTP request containing the file to delete
+     * @return \Illuminate\Http\JsonResponse The deleted file data
+     * @throws \InvalidArgumentException If the filename is not provided
+     */
+    public function destroy(Request $request)
+    {
+        $filename = $request->input('news_file');
+        // Validate that the filename is provided in the request
+        if (empty($filename)) {
+            throw new \InvalidArgumentException("Filename is not provided", HttpStatusCode::BAD_REQUEST->value);
+        }
+        $disk = Storage::disk('public');
+        // Construct the full path to the file in the storage disk
+        $path = $this->fullBasePath() . '/' . $filename;
+        // Check if the file exists before attempting to delete it
+        if ($disk->exists($path)) {
+            $disk->delete($path);
+        }
+        // If the file does not exist, we can optionally throw an exception or simply continue
+        return $this->returnData([
+            'name' => $filename,
+            'deleted' => true,
+        ]);
+    }
 }

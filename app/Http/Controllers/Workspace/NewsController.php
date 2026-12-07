@@ -53,4 +53,23 @@ class NewsController extends Controller
             return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred while uploading the news file.'));
         }
     }
+    /**
+     * Delete a news file.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \InvalidArgumentException
+     */
+    public function deleteFile(Request $request)
+    {
+        try {
+            return $this->newsStorageFilesServices->destroy($request);
+        } catch (\InvalidArgumentException $e) {
+            return $this->errorException($e->getCode(), $e->getMessage());
+        } catch (\Exception $e) {
+            logger()->error($e->getMessage());
+            // Log the error and return a JSON response with an error message
+            return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred while deleting the news file.'));
+        }
+    }
 }

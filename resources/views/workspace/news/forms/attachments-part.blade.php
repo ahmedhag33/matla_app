@@ -31,7 +31,7 @@
                 <div class="col-auto">
                     <span class="preview"><img src="data:," alt="" data-dz-thumbnail /></span>
                 </div>
-                <input type="name" name="news_file" multiple class="file-name" />
+                <input type="name" name="news_file" multiple class="file-name" style="display: none;" />
                 <div class="col d-flex align-items-center">
                     <p class="mb-0">
                         <span class="lead" data-dz-name></span>

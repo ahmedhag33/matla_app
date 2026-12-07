@@ -197,5 +197,8 @@ Route::prefix('{slug}/workspace')->middleware(['member-not-authenticate', 'membe
         // add route to handle news file upload
         Route::post('/upload', 'uploadFile')->name('workspace.news.upload')
             ->middleware(['check-member-permission:add-news','check-workspace-stroage-exit:news']);
+        // add route to delete a news file
+        Route::delete('/delete', 'deleteFile')->name('workspace.news.destroy-file')
+            ->middleware(['check-member-permission:add-news']);
     });
 });
