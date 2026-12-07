@@ -219,4 +219,53 @@
             document.querySelector("#total-progress").style.opacity = "0";
         });
     </script>
+    <script>
+        var previewNodeImage = document.querySelector("#image-path-template");
+        previewNodeImage.id = "";
+        var previewTemplateImage = previewNodeImage.parentNode.innerHTML;
+        previewNodeImage.parentNode.removeChild(previewNodeImage);
+
+        var myDropzoneImage = new Dropzone("#image-dropzone", {
+            url: "{{ routeWorkspace('workspace.news.upload') }}",
+            paramName: "news_file",
+            headers: {
+                "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                "Accept": "application/json"
+            },
+            thumbnailWidth: 80,
+            thumbnailHeight: 80,
+            previewTemplate: previewTemplateImage,
+            previewsContainer: "#image-path-preview",
+            clickable: ".new-fileinput-button",
+            acceptedFiles: ".jpg,.jpeg,.png,.webp",
+            autoQueue: true // يرفع أول ما تختار الملف
+        });
+
+        myDropzoneImage.on("success", function(file, response) {
+            $('.new-fileinput-button').hide();
+            file.previewElement.querySelector(".image-path").value =
+                response?.data?.name ?? response?.name ?? "";
+
+            // صورة واحدة بس: امسح القديمة بعد نجاح الجديدة
+            this.files.filter(f => f !== file).forEach(f => this.removeFile(f));
+        });
+
+        myDropzoneImage.on("removedfile", function(file) {
+            $('.new-fileinput-button').show();
+            const name = file.previewElement.querySelector(".image-path").value;
+            if (!name) return;
+
+            fetch("{{ routeWorkspace('workspace.news.destroy-file') }}", {
+                method: "DELETE",
+                headers: {
+                    "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    news_file: name
+                })
+            });
+        });
+    </script>
 @endsection
