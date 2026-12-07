@@ -1486,5 +1486,7 @@
     "Cancel upload": "إلغاء التحميل",
     "Source": "المصدر",
     "Enter News Source": "أدخل مصدر الخبر",
-    "Enter Description Source": "أدخل وصف المصدر"
+    "Enter Description Source": "أدخل وصف المصدر",
+    "File extension not allowed": "امتداد الملف غير مسموح به",
+    "An error occurred while uploading the news file.": "حدث خطأ أثناء تحميل ملف الخبر"
 }

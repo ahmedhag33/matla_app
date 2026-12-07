@@ -3,9 +3,27 @@
 namespace App\Http\Controllers\Workspace;
 
 use App\Http\Controllers\Controller;
+use App\Service\Base\JsonAPIMessages;
+use App\Service\Enum\HttpStatusCode;
+use App\Service\Workspace\Files\NewsStorageFilesServices;
+use Illuminate\Http\Request;
 
 class NewsController extends Controller
 {
+    use JsonAPIMessages;
+    /**
+     * The news storage files service instance.
+     */
+    protected NewsStorageFilesServices $newsStorageFilesServices;
+    /**
+     * Create a new controller instance.
+     *
+     * @param NewsStorageFilesServices $newsStorageFilesServices
+     */
+    public function __construct(NewsStorageFilesServices $newsStorageFilesServices)
+    {
+        $this->newsStorageFilesServices = $newsStorageFilesServices;
+    }
     /**
      * Display a listing of the news.
      *
@@ -14,5 +32,25 @@ class NewsController extends Controller
     public function index()
     {
         return view('workspace.news.index');
+    }
+    /**
+     * Show the form for uploading a news file.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \InvalidArgumentException
+     * @throws \Exception
+     */
+    public function uploadFile(Request $request)
+    {
+        try {
+            return $this->newsStorageFilesServices->store($request);
+        } catch (\InvalidArgumentException $e) {
+            return $this->errorException($e->getCode(), $e->getMessage());
+        } catch (\Exception $e) {
+            logger()->error($e->getMessage());
+            // Log the error and return a JSON response with an error message
+            return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred while uploading the news file.'));
+        }
     }
 }
