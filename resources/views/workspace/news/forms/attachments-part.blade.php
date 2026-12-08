@@ -47,9 +47,6 @@
                 </div>
                 <div class="col-auto d-flex align-items-center">
                     <div class="btn-group">
-                        <a class="btn btn-matla start">
-                            <i class="fas fa-upload"></i>
-                        </a>
                         <a data-dz-remove class="btn btn-matla delete">
                             <i class="fas fa-trash"></i>
                         </a>
