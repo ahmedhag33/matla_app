@@ -201,7 +201,7 @@ class News extends Model
     public function imagePathToUrl(): Attribute
     {
         return Attribute::make(
-            get: fn() => storage_path('app/public/' . current_workspace()->slug . '/news/' . $this->image_path),
+            get: fn() => storage_path('app/public/' . current_workspace()->slug . '/news/' . (!$this->image_path ? 'default.jpg' : $this->image_path)),
         );
     }
     /**
