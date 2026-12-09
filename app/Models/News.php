@@ -78,6 +78,7 @@ class News extends Model
         parent::booted();
         // Automatically set the create_by and update_by fields
         static::creating(function ($news) {
+            $news->slug = uniqid();
             // Set the create_by field to the currently authenticated member's ID if available
             if (auth()->guard('members')->check()) {
                 $news->created_by = auth()->guard('members')->user()->id;
