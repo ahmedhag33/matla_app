@@ -1489,5 +1489,12 @@
     "Enter Description Source": "أدخل وصف المصدر",
     "File extension not allowed": "امتداد الملف غير مسموح به",
     "An error occurred while uploading the news file.": "حدث خطأ أثناء تحميل ملف الخبر",
-    "Add Photo News": "إضافة صورة الخبر"
+    "Add Photo News": "إضافة صورة الخبر",
+    "The summary field is required.": "حقل الملخص مطلوب.",
+    "The content field is required.": "حقل المحتوى مطلوب.",
+    "The image must be an image.": "يجب أن تكون الصورة صورة.",
+    "The image must be a file of type: jpeg, png, jpg, gif, svg.": "يجب أن يكون الملف من نوع: jpeg, png, jpg, gif, svg.",
+    "The sources field is required.": "حقل المصادر مطلوب.",
+    "The source title field is required.": "حقل عنوان المصدر مطلوب.",
+    "The source title must be a string.": "يجب أن يكون عنوان المصدر نصًا."
 }

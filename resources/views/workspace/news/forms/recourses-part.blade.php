@@ -22,6 +22,7 @@
                                <div class="form-group">
                                    <input type="text" name="sources[0][title]" class="details-input"
                                        placeholder="{{ __('Enter News Source') }}">
+                                       <span class="error text-danger" data-error-for="sources[0][title]"></span>
                                </div>
                            </td>
                        </tr>
@@ -30,6 +31,7 @@
                            <td>
                                <div class="form-group">
                                    <textarea name="sources[0][description]" placeholder="{{ __('Enter Description Source') }}" class="form-control"></textarea>
+                                   <span class="error text-danger" data-error-for="sources[0][description]"></span>
                                </div>
                            </td>
                        </tr>
@@ -38,6 +40,7 @@
                            <td>
                                <div class="form-group">
                                    <input type="url" name="sources[0][url]" class="details-input">
+                                   <span class="error text-danger" data-error-for="sources[0][url]"></span>
                                </div>
                            </td>
                        </tr>
@@ -46,10 +49,10 @@
            </div>
        </div>
        <div class="step-navigation">
-           <a class="btn btn-matla btn-next-step" data-step="2" onclick="stepper.next();">
+           <a class="btn btn-matla btn-next-step" data-step="2">
                <span>{{ __('Next') }}</span>
            </a>
-           <a class="btn btn-matla btn-next-step" data-step="2" onclick="stepper.previous();">
+           <a class="btn btn-matla" data-step="2" onclick="stepper.previous();">
                <span>{{ __('Previous') }}</span>
            </a>
        </div>

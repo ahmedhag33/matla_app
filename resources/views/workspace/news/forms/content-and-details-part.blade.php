@@ -8,6 +8,7 @@
              </label>
 
              <input type="text" name="title" class="details-input" placeholder="{{ __('Enter News Title') }}">
+             <span class="error text-danger" data-error-for="title"></span>
          </div>
 
          <!-- تفاصيل الخبر -->
@@ -18,6 +19,7 @@
 
              <div class="form-group">
                  <textarea id="summary" name="summary" placeholder="{{ __('Enter News Summary') }}" class="form-control"></textarea>
+                 <span class="error text-danger" data-error-for="summary"></span>
              </div>
          </div>
          <div class="form-group">
@@ -27,6 +29,7 @@
 
              <div class="form-group">
                  <textarea id="content" name="content" placeholder="{{ __('Enter News Content') }}" class="form-control"></textarea>
+                 <span class="error text-danger" data-error-for="content"></span>
              </div>
          </div>
          <div class="form-group col-lg-6" id="image-dropzone">
@@ -65,7 +68,7 @@
          </div>
      </div>
      <div class="step-navigation">
-         <a class="btn btn-matla btn-next-step" data-step="1" onclick="stepper.next();">
+         <a class="btn btn-matla btn-next-step" data-step="1">
              <span>{{ __('Next') }}</span>
          </a>
      </div>

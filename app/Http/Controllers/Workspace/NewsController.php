@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Workspace;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Workspace\NewsRequest;
 use App\Service\Base\JsonAPIMessages;
 use App\Service\Enum\HttpStatusCode;
 use App\Service\Workspace\Files\NewsStorageFilesServices;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 
 class NewsController extends Controller
@@ -70,6 +72,23 @@ class NewsController extends Controller
             logger()->error($e->getMessage());
             // Log the error and return a JSON response with an error message
             return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred while deleting the news file.'));
+        }
+    }
+    /**
+     * Validate a specific step of the news form.
+     *
+     * @param NewsRequest $request
+     * @return \Illuminate\Http\JsonResponse|string
+     * @throws \Exception|HttpResponseException
+     */
+    public function validateStep(NewsRequest $request)
+    {
+        try {
+            return $this->returnData(['step' => (int) $request->route('newsStep'), 'data' => $request->validated()]);
+        } catch (HttpResponseException $e) {
+            return $e->getResponse();
+        } catch (\Exception $e) {
+            return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, $e->getMessage());
         }
     }
 }

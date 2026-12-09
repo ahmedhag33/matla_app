@@ -31,13 +31,14 @@
                 <div class="col-auto">
                     <span class="preview"><img src="data:," alt="" data-dz-thumbnail /></span>
                 </div>
-                <input type="name" name="news_file" multiple class="file-name" style="display: none;" />
+                <input type="name" name="image_attachment" multiple class="file-name" style="display: none;" />
                 <div class="col d-flex align-items-center">
                     <p class="mb-0">
                         <span class="lead" data-dz-name></span>
                         (<span data-dz-size></span>)
                     </p>
                     <strong class="error text-danger" data-dz-errormessage></strong>
+                    <span class="error text-danger" data-error-for="image_attachment"></span>
                 </div>
                 <div class="col-4 d-flex align-items-center">
                     <div class="progress progress-striped active w-100" role="progressbar" aria-valuemin="0"
