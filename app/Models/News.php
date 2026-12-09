@@ -45,7 +45,9 @@ class News extends Model
         'created_at_formatted',
         'updated_at_formatted',
         'published_at_formatted',
-        'status_to_string'
+        'status_to_string',
+        'image_path_to_url',
+        'image_attachment_to_url'
     ];
     /**
      * Get a custom description for an activity log entry.
@@ -190,5 +192,33 @@ class News extends Model
                 default => $this->status,
             },
         );
+    }
+    /**
+     * Interact with the imagePathToUrl attribute.
+     *
+     * @return Attribute
+     */
+    public function imagePathToUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => storage_path('app/public/' . current_workspace()->slug . '/news/' . $this->image_path),
+        );
+    }
+    /**
+     * Interact with the image_attachment attribute.
+     *
+     * @return Attribute
+     */
+    public function imageAttachmentToUrl(): Attribute
+    {
+        return Attribute::make(get: function () {
+            $data = [];
+            // Convert each image attachment path to a full storage path
+            foreach ($this->image_attachment as $key => $value) {
+                $data[$key] = storage_path('app/public/' . current_workspace()->slug . '/news/' . $value);
+            }
+            // Return the array of full storage paths for image attachments
+            return $data;
+        });
     }
 }
