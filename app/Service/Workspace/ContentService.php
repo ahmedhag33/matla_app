@@ -53,8 +53,8 @@ abstract class ContentService
                     'title' => $request->input('title'),
                     'summary' => $request->input('summary'),
                     'content' => $request->input('content'),
-                    'image_path' => (!$request->input('image_path')) ? null : $request->input('image_path'),
-                    'image_attachment' => (!$request->input('image_attachment')) ? [] : $request->input('image_attachment', [])
+                    'image_path' => $request->input('image_path'),
+                    'image_attachment' => $request->input('image_attachment', [])
                 ]
             );
             // Delete existing sources before adding new ones
@@ -76,7 +76,7 @@ abstract class ContentService
         return $this->returnData([
             'error' => false,
             'message' => 'Content created or updated successfully.',
-            'url' => routeWorkspace($this->getRouteName(), ['news' => $create->slug])
+            'url' => routeWorkspace($this->getRouteName(), [new $this->model()->getTable() . '_slug' => $create->slug])
         ]);
     }
 }
