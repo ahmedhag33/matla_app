@@ -80,16 +80,16 @@ class News extends Model
         static::creating(function ($news) {
             $news->slug = uniqid();
             // Set the create_by field to the currently authenticated member's ID if available
-            if (auth()->guard('members')->check()) {
-                $news->created_by = auth()->guard('members')->user()->id;
+            if (auth()->guard('member')->check()) {
+                $news->created_by = auth()->guard('member')->user()->id;
             }
             // Set the workspace_id field to the current workspace's ID
             $news->workspace_id = current_workspace()->id;
         });
         // Automatically set the update_by field
         static::updating(function ($news) {
-            if (auth()->guard('members')->check()) {
-                $news->updated_by = auth()->guard('members')->user()->id;
+            if (auth()->guard('member')->check()) {
+                $news->updated_by = auth()->guard('member')->user()->id;
             }
         });
     }

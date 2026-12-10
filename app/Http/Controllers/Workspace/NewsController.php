@@ -7,8 +7,10 @@ use App\Http\Requests\Workspace\NewsRequest;
 use App\Service\Base\JsonAPIMessages;
 use App\Service\Enum\HttpStatusCode;
 use App\Service\Workspace\Files\NewsStorageFilesServices;
+use App\Service\Workspace\News\ContentService;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class NewsController extends Controller
 {
@@ -18,13 +20,21 @@ class NewsController extends Controller
      */
     protected NewsStorageFilesServices $newsStorageFilesServices;
     /**
+     * The content service instance.
+     */
+    protected ContentService $contentService;
+    /**
      * Create a new controller instance.
      *
      * @param NewsStorageFilesServices $newsStorageFilesServices
+     * @param ContentService $contentService
+     * @return void
      */
-    public function __construct(NewsStorageFilesServices $newsStorageFilesServices)
+    public function __construct(NewsStorageFilesServices $newsStorageFilesServices, ContentService $contentService)
     {
         $this->newsStorageFilesServices = $newsStorageFilesServices;
+        // Initialize the content service
+        $this->contentService = $contentService;
     }
     /**
      * Display a listing of the news.
@@ -89,6 +99,25 @@ class NewsController extends Controller
             return $e->getResponse();
         } catch (\Exception $e) {
             return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, $e->getMessage());
+        }
+    }
+    /**
+     * Create or update a news item.
+     *
+     * @param NewsRequest $request
+     * @return \Illuminate\Http\JsonResponse|string
+     * @throws \Exception|HttpResponseException
+     */
+    public function createOrUpdate(NewsRequest $request)
+    {
+        try {
+            return $this->contentService->createOrUpdate($request);
+        } catch (HttpResponseException $e) {
+            return $e->getResponse();
+        } catch (\Exception $e) {
+            Log::channel('app')->error($e->getMessage(), ['line' => $e->getLine(), 'file' => $e->getFile(), 'trace' => $e->getTraceAsString(),'message' => $e->getMessage()]);
+            // Log the error and return a JSON response with an error message
+            return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred while creating or updating the news item.'));
         }
     }
 }

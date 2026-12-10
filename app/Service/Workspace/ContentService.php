@@ -76,7 +76,7 @@ abstract class ContentService
         return $this->returnData([
             'error' => false,
             'message' => 'Content created or updated successfully.',
-            'url' => routeWorkspace($this->getRouteName(), ['slug' => $create->slug])
+            'url' => routeWorkspace($this->getRouteName(), ['news' => $create->slug])
         ]);
     }
 }

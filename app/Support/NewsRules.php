@@ -17,7 +17,7 @@ class NewsRules implements RulesInterface
                 'title' => ['required', 'string', 'max:255'],
                 'summary' => ['required', 'string'],
                 'content' => ['required', 'string'],
-                'image_path' => ['nullable', 'string', 'image', 'mimes:jpeg,png,jpg,gif,svg'],
+                'image_path' => ['nullable', 'string'],
             ],
             2 => [
                 'sources' => ['required', 'array'],
@@ -25,7 +25,7 @@ class NewsRules implements RulesInterface
             ],
             3 => [
                 'image_attachment' => ['nullable', 'array'],
-                'image_attachment.*' => ['nullable', 'string', 'image', 'mimes:jpeg,png,jpg,gif,svg'],
+                'image_attachment.*' => ['nullable', 'string'],
             ],
             default => [],
         };

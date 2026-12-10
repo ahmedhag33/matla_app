@@ -92,6 +92,49 @@
                     error: (xhr) => handleFail(xhr)
                 });
             });
+            $(document).on('click', '.btn-news-save', function(e) {
+                e.preventDefault();
+                var formData = new FormData($($form)[0]);
+                $.ajax({
+                    type: 'post',
+                    enctype: "multipart/form-data",
+                    url: "{{ routeWorkspace('workspace.news.create-or-update') }}",
+                    data: formData,
+                    dataType: 'json',
+                    processData: false,
+                    contentType: false,
+                    cache: false,
+                    beforeSend: function() {
+                        $('#add-news-loading').show();
+                        $form.hide();
+                    },
+                    error: function(data) {
+                        $('#add-news-loading').hide();
+                        $form.show();
+                        if (data.status === 422) {
+                            printError(data.responseJSON.message[0]);
+                        } else {
+                            toastr.error(
+                                data.responseJSON.message ||
+                                "{{ __('An error occurred') }}"
+                            );
+                        }
+                    },
+                    complete: function() {
+                        $('#add-news-loading').hide();
+                        $form.show();
+                    },
+                    success: function(data) {
+                        window.location.href = data.url;
+                    }
+                });
+
+                function printError(errors) {
+                    $.each(errors, function(index, value) {
+                        $('.' + value.field + '_err').html(value.messages);
+                    });
+                }
+            });
         });
     </script>
     <script>
@@ -118,12 +161,11 @@
             previewsContainer: "#previews",
             clickable: ".fileinput-button"
         });
-
-        myDropzone.on("addedfile", function(file) {
-            file.previewElement.querySelector(".start").onclick = function() {
-                myDropzone.enqueueFile(file);
-            };
-        });
+        // myDropzone.on("addedfile", function(file) {
+        //     file.previewElement.querySelector(".start").onclick = function() {
+        //         myDropzone.enqueueFile(file);
+        //     };
+        // });
         // runs for the trash button and for Cancel
         myDropzone.on("removedfile", function(file) {
             const fileName = file.previewElement.querySelector(".file-name").value;
@@ -171,16 +213,16 @@
                 response.message ?? response;
         });
 
-        myDropzone.on("totaluploadprogress", function(progress) {
-            document.querySelector("#total-progress .progress-bar").style.width = progress + "%";
-        });
-        myDropzone.on("sending", function(file) {
-            document.querySelector("#total-progress").style.opacity = "1";
-            file.previewElement.querySelector(".start").classList.add("disabled");
-        });
-        myDropzone.on("queuecomplete", function() {
-            document.querySelector("#total-progress").style.opacity = "0";
-        });
+        // myDropzone.on("totaluploadprogress", function(progress) {
+        //     document.querySelector("#total-progress .progress-bar").style.width = progress + "%";
+        // });
+        // myDropzone.on("sending", function(file) {
+        //     document.querySelector("#total-progress").style.opacity = "1";
+        //     file.previewElement.querySelector(".start").classList.add("disabled");
+        // });
+        // myDropzone.on("queuecomplete", function() {
+        //     document.querySelector("#total-progress").style.opacity = "0";
+        // });
     </script>
     <script>
         var previewNodeImage = document.querySelector("#image-path-template");

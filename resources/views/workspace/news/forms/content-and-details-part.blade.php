@@ -43,7 +43,7 @@
                  <div class="col-auto">
                      <span class="preview"><img src="data:," alt="" data-dz-thumbnail /></span>
                  </div>
-                 <input type="name" name="image_path" class="image-path" style="display: none;" />
+                 <input type="hidden" name="image_path" class="image-path"/>
                  <div class="col d-flex align-items-center">
                      <p class="mb-0">
                          <span class="lead" data-dz-name></span>

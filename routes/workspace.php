@@ -203,5 +203,8 @@ Route::prefix('{slug}/workspace')->middleware(['member-not-authenticate', 'membe
         // add route to validate a specific step of the news form
         Route::post('/validate/{newsStep}', 'validateStep')->name('workspace.news.step')
             ->middleware('check-member-permission:add-news');
+        // add route to create or update a news item
+        Route::post('/', 'createOrUpdate')->name('workspace.news.create-or-update')
+            ->middleware('check-member-permission:add-news');
     });
 });

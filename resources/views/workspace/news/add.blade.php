@@ -49,6 +49,10 @@
                                 @include('workspace.news.forms.attachments-part')
                             </div>
                         </form>
+                        <div id="add-news-loading" class="spinner-grow text-dark" role="status"
+                            style="display: none;">
+                            <span class="sr-only">Loading...</span>
+                        </div>
                     </div>
                 </div>
             </div>
