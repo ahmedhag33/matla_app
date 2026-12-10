@@ -94,7 +94,7 @@ abstract class ContentService
         if (request()->has($stringSlug)) {
             $contentSlug = request()->input($stringSlug);
             // search for the content by slug
-            $content = $this->model::where('slug', $contentSlug)->firstOrFail();
+            $content = $this->model::with(['sources','author'])->where('slug', $contentSlug)->firstOrFail();
         }
         // Return the content details including slug and string slug
         return [

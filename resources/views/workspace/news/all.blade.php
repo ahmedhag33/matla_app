@@ -2,6 +2,7 @@
     <link rel="stylesheet" href="{{ asset('public/dashboard/dist/css/episode.css') }}">
     <link rel="stylesheet" href="{{ asset('public/dashboard/dist/css/task.css') }}">
     <link rel="stylesheet" href="{{ asset('public/css/program.css') }}">
+    <link rel="stylesheet" href="{{ asset('public/dashboard/dist/css/news.css') }}">
 @endsection
 @section('content')
     <div class="content-wrapper">

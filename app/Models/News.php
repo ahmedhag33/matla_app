@@ -50,6 +50,17 @@ class News extends Model
         'image_attachment_to_url'
     ];
     /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'image_attachment' => 'array',
+        'published_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+    /**
      * Get a custom description for an activity log entry.
      *
      * Default hook that returns null, meaning no custom description.
@@ -93,17 +104,6 @@ class News extends Model
             }
         });
     }
-    /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'image_attachment' => 'array',
-        'published_at' => 'datetime',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
     /**
      * Get the author of the news.
      *
@@ -202,7 +202,10 @@ class News extends Model
     public function imagePathToUrl(): Attribute
     {
         return Attribute::make(
-            get: fn() => storage_path('app/public/' . current_workspace()->slug . '/news/' . (!$this->image_path ? 'default.jpg' : $this->image_path)),
+            get: fn() => asset(
+                'storage/app/public/' . current_workspace()->slug . '/news/' .
+                ($this->image_path ?: 'default.jpg')
+            )
         );
     }
     /**
@@ -216,7 +219,10 @@ class News extends Model
             $data = [];
             // Convert each image attachment path to a full storage path
             foreach ($this->image_attachment as $key => $value) {
-                $data[$key] = storage_path('app/public/' . current_workspace()->slug . '/news/' . $value);
+                $data[$key] = asset(
+                    'storage/app/public/' . current_workspace()->slug . '/news/' .
+                    ($value ?: 'default.jpg')
+                );
             }
             // Return the array of full storage paths for image attachments
             return $data;
