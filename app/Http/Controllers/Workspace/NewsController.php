@@ -43,7 +43,9 @@ class NewsController extends Controller
      */
     public function index()
     {
-        return view('workspace.news.index');
+        $data = $this->contentService->getDetails();
+        // Pass the content details to the view
+        return view('workspace.news.index', $data);
     }
     /**
      * Show the form for uploading a news file.
@@ -115,7 +117,7 @@ class NewsController extends Controller
         } catch (HttpResponseException $e) {
             return $e->getResponse();
         } catch (\Exception $e) {
-            Log::channel('app')->error($e->getMessage(), ['line' => $e->getLine(), 'file' => $e->getFile(), 'trace' => $e->getTraceAsString(),'message' => $e->getMessage()]);
+            Log::channel('app')->error($e->getMessage(), ['line' => $e->getLine(), 'file' => $e->getFile(), 'trace' => $e->getTraceAsString(), 'message' => $e->getMessage()]);
             // Log the error and return a JSON response with an error message
             return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred while creating or updating the news item.'));
         }

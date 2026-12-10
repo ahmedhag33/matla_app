@@ -79,4 +79,29 @@ abstract class ContentService
             'url' => routeWorkspace($this->getRouteName(), [new $this->model()->getTable() . '_slug' => $create->slug])
         ]);
     }
+    /**
+     * Get the details of the content based on the slug.
+     *
+     * @return array
+     */
+    public function getDetails()
+    {
+        $stringSlug = new $this->model()->getTable() . '_slug';
+        // Initialize the content variable
+        $content = null;
+        // Initialize the content slug variable
+        $contentSlug = null;
+        if (request()->has($stringSlug)) {
+            $contentSlug = request()->input($stringSlug);
+            // search for the content by slug
+            $content = $this->model::where('slug', $contentSlug)->firstOrFail();
+        }
+        // Return the content details including slug and string slug
+        return [
+            'error' => false,
+            'data' => $content,
+            'slug' => $contentSlug,
+            'string_slug' => $stringSlug
+        ];
+    }
 }

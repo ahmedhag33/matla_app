@@ -50,6 +50,7 @@
                 </div>
             </div>
             @include('workspace.news.add')
+            @include('workspace.news.details')
         </section>
     </div> <!-- End content-wrapper -->
 @endsection

@@ -1,4 +1,9 @@
 @section('script')
+@if ($slug)
+    <script>
+        $('#details-news').modal('show');
+    </script>
+@endif
     <script>
         const $form = $('#add-news-form');
         const panels = ['content-and-details-part', 'recourses-part', 'attachments-part'];
