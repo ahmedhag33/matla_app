@@ -33,14 +33,7 @@
                                 </h3>
                                 <div class="card-body">
                                     <section class="content">
-                                        <div class="error-page">
-
-                                            <div class="error-content">
-                                                <h3><i class="fas fa-newspaper"></i>
-                                                    {{ __('No News Found') }}</h3>
-                                                <p>{{ __('Manage news articles and updates.') }}</p>
-                                            </div>
-                                            <!-- /.error-content -->
+                                        <div id="news-list">
                                         </div>
                                         <!-- /.error-page -->
                                     </section>

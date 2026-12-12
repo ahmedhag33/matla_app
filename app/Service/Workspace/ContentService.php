@@ -4,6 +4,7 @@ namespace App\Service\Workspace;
 
 use App\Http\Requests\Workspace\NewsRequest;
 use App\Service\Base\JsonAPIMessages;
+use Illuminate\Http\Request;
 
 abstract class ContentService
 {
@@ -95,7 +96,7 @@ abstract class ContentService
         if (request()->has($stringSlug)) {
             $contentSlug = request()->input($stringSlug);
             // search for the content by slug
-            $content = $this->model::with(['sources','author'])->where('slug', $contentSlug)->firstOrFail();
+            $content = $this->model::with(['sources', 'author'])->where('slug', $contentSlug)->firstOrFail();
         }
         // Return the content details including slug and string slug
         return [
@@ -104,5 +105,65 @@ abstract class ContentService
             'slug' => $contentSlug,
             'string_slug' => $stringSlug
         ];
+    }
+    /**
+     * Get the list of all content items with optional filters, sorting, and pagination.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function all(Request $request)
+    {
+        $query = $this->model::with(['sources', 'author']);
+        // Apply filters if provided in the request
+        if ($request->filled('title')) {
+            $query->where('title', 'like', '%' . $request->input('title') . '%');
+        }
+        // Get the total count of the filtered results
+        $counts = (clone $query)->count();
+        // Sorting
+        $sortableFields = [
+            'title' => 'title',
+            'created_at' => 'created_at',
+        ];
+        $sortOrder = $request->input('sort_order', 'desc');
+        // Check if sorting is requested and the sort field is valid
+        if ($request->filled('sort_by') && isset($sortableFields[$request->input('sort_by')])) {
+            // Apply sorting based on the request parameters
+            $sortBy = $sortableFields[$request->input('sort_by')];
+            // Determine the sort order, defaulting to ascending if not specified
+            $sortOrder = $request->input('sort_order', 'asc');
+            // Apply the sorting to the query based on the determined sort field and order
+            $query->orderBy($sortBy, $sortOrder);
+        }
+        // Pagination
+        $pageIndex = max(1, (int) $request->input('pageIndex', 1));
+        // Determine the page size for pagination
+        $pageSize = min(
+            100,
+            max(1, (int) $request->input('pageSize', 10))
+        );
+        // Retrieve the paginated episodes based on the calculated page index and page size
+        $news = $query
+            ->skip(($pageIndex - 1) * $pageSize)
+            ->take($pageSize)
+            ->get();
+        // Map the news items to the desired data structure
+        $data = $news->map(function ($item) {
+            return [
+                'title' => $item->title,
+                'image_path' => $item->image_path_to_url,
+                'status' => $item->status_to_string,
+                'created_at' => $item->created_at_formatted,
+                'author' => $item->author ? $item->author->name : null
+            ];
+        });
+        return $this->returnData([
+            'error' => false,
+            'data' => $data,
+            'total' => $counts,
+            'pageIndex' => $pageIndex,
+            'pageSize' => $pageSize,
+        ]);
     }
 }

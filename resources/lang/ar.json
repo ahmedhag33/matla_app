@@ -1498,5 +1498,9 @@
     "The source title field is required.": "حقل عنوان المصدر مطلوب.",
     "The source title must be a string.": "يجب أن يكون عنوان المصدر نصًا.",
     "An error occurred while creating or updating the news item.": "حدث خطأ أثناء إنشاء أو تحديث الخبر.",
-    "News Details": "تفاصيل الخبر"
+    "News Details": "تفاصيل الخبر",
+    "Published At": "تاريخ النشر",
+    "Published By": "نشر بواسطة",
+    "Created By": "تم الإنشاء بواسطة",
+    "Created at": "تاريخ الإنشاء"
 }

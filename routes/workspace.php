@@ -194,6 +194,9 @@ Route::prefix('{slug}/workspace')->middleware(['member-not-authenticate', 'membe
         // add route to display the list of news
         Route::get('/', 'index')->name('workspace.news.index')
             ->middleware(['check-member-permission:view-news']);
+        // add route to retrieve all news items
+        Route::get('/all', 'all')->name('workspace.news.all')
+            ->middleware(['check-member-permission:view-news']);
         // add route to handle news file upload
         Route::post('/upload', 'uploadFile')->name('workspace.news.upload')
             ->middleware(['check-member-permission:add-news', 'check-workspace-stroage-exit:news']);

@@ -1,9 +1,9 @@
 @section('script')
-@if ($slug)
-    <script>
-        $('#details-news').modal('show');
-    </script>
-@endif
+    @if ($slug)
+        <script>
+            $('#details-news').modal('show');
+        </script>
+    @endif
     <script>
         const $form = $('#add-news-form');
         const panels = ['content-and-details-part', 'recourses-part', 'attachments-part'];
@@ -341,5 +341,96 @@
 
             return showErrors(errors);
         }
+    </script>
+    <script>
+        window.news = {
+            gridUrl: "{{ routeWorkspace('workspace.news.all') }}",
+        };
+        $(function() {
+            $('#news-list').jsGrid({
+                height: "auto",
+                width: "100%",
+                autoload: true,
+                filtering: true,
+                sorting: true,
+                paging: true,
+                pageLoading: true,
+                pageSize: 10,
+                pageButtonCount: 5,
+                tableClass: "table matla-episodes-table",
+                noDataContent: $(`<div class="error-page">
+
+                                            <div class="error-content">
+                                                <h3><i class="fas fa-newspaper"></i>
+                                                    {{ __('No News Found') }}</h3>
+                                                <p>{{ __('Manage news articles and updates.') }}</p>
+                                            </div>
+                                            <!-- /.error-content -->
+                                        </div>`),
+                controller: {
+                    loadData: function(filter) {
+                        return $.ajax({
+                            url: window.news.gridUrl,
+                            method: "GET",
+                            data: filter,
+                            dataType: "json"
+                        }).then(function(response) {
+                            return {
+                                data: response.data ?? [],
+                                itemsCount: response.itemsCount ?? 0
+                            };
+                        });
+                    }
+                },
+                  fields: [
+                    {
+                        name: "title",
+                        title: "{{ __('Title') }}",
+                        type: "text",
+                        width: "22%",
+                        align: "center",
+                        sorting: true,
+                        filtering: true
+                    },
+                    {
+                        name: "author",
+                        title: "{{ __('Created By') }}",
+                        type: "text",
+                        width: "10%",
+                        align: "center",
+                        sorting: false,
+                        filtering: false
+                    },
+                    {
+                        name: "created_at",
+                        title: "{{ __('Created At') }}",
+                        type: "text",
+                        width: "12%",
+                        align: "center",
+                        sorting: false,
+                        filtering: false
+                    },
+                    {
+                        name: "status",
+                        title: "{{ __('Status') }}",
+                        type: "text",
+                        width: "8%",
+                        align: "center",
+                        sorting: false,
+                        filtering: false
+                    },
+                    // {
+                    //     name: "id",
+                    //     title: "{{ __('Actions') }}",
+                    //     sorting: false,
+                    //     filtering: false,
+                    //     width: 100,
+                    //     itemTemplate: function(value, item) {
+
+                    //     }
+                    // }
+                ]
+            });
+        });
     </script>
 @endsection

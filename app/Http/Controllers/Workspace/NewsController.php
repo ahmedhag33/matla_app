@@ -48,6 +48,23 @@ class NewsController extends Controller
         return view('workspace.news.index', $data);
     }
     /**
+     * Display a listing of all news items.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \Exception
+     */
+    public function all(Request $request)
+    {
+        try {
+            return $this->contentService->all($request);
+        } catch (\Exception $e) {
+            Log::channel('app')->error($e->getMessage(), ['line' => $e->getLine(), 'file' => $e->getFile(), 'trace' => $e->getTraceAsString(), 'message' => $e->getMessage()]);
+            // Log the error and return a JSON response with an error message
+            return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred while fetching the news list.'));
+        }
+    }
+    /**
      * Show the form for uploading a news file.
      *
      * @param Request $request
@@ -107,7 +124,7 @@ class NewsController extends Controller
      * Create or update a news item.
      *
      * @param NewsRequest $request
-     * @return \Illuminate\Http\JsonResponse|string
+     * @return \Illuminate\Http\JsonResponse|string|void
      * @throws \Exception|HttpResponseException
      */
     public function createOrUpdate(NewsRequest $request)
