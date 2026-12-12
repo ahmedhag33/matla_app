@@ -390,6 +390,9 @@
                         width: "22%",
                         align: "center",
                         sorting: true,
+                        itemTemplate: function(value, item) {
+                            return `<img src="${item.image_path}" alt="${item.title}" style="max-width: 100px; max-height: 100px;"> ${item.title}`;
+                        },
                         filtering: true
                     },
                     {
