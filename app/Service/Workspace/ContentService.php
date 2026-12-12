@@ -91,6 +91,7 @@ abstract class ContentService
         $content = null;
         // Initialize the content slug variable
         $contentSlug = null;
+        // If the request does not have the slug, throw an exception
         if (request()->has($stringSlug)) {
             $contentSlug = request()->input($stringSlug);
             // search for the content by slug
