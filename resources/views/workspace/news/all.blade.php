@@ -31,6 +31,7 @@
                                         </button>
                                     @endif
                                 </h3>
+                                <br>
                                 <div class="card-body">
                                     <section class="content">
                                         <div id="news-list">

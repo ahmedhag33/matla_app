@@ -115,10 +115,6 @@ abstract class ContentService
     public function all(Request $request)
     {
         $query = $this->model::with(['sources', 'author']);
-        // Apply filters if provided in the request
-        if ($request->filled('title')) {
-            $query->where('title', 'like', '%' . $request->input('title') . '%');
-        }
         // Get the total count of the filtered results
         $counts = (clone $query)->count();
         // Sorting
@@ -151,11 +147,13 @@ abstract class ContentService
         // Map the news items to the desired data structure
         $data = $news->map(function ($item) {
             return [
+                'id' => $item->id,
+                'slug' => $item->slug,
                 'title' => $item->title,
                 'image_path' => $item->image_path_to_url,
                 'status' => $item->status_to_string,
                 'created_at' => $item->created_at_formatted,
-                'author' => $item->author ? $item->author->name : null
+                'author' => $item->author ? $item->author->name : null,
             ];
         });
         return $this->returnData([

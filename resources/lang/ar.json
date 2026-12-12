@@ -1502,5 +1502,6 @@
     "Published At": "تاريخ النشر",
     "Published By": "نشر بواسطة",
     "Created By": "تم الإنشاء بواسطة",
-    "Created at": "تاريخ الإنشاء"
+    "Created at": "تاريخ الإنشاء",
+    "Cannot delete news": "لا يمكن حذف الخبر"
 }

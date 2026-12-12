@@ -13,6 +13,7 @@
     </script>
     <script>
         $(document).ready(function() {
+            var string_slug = "{{ $string_slug }}";
             $('#content').summernote();
             let i = 1;
             // Add new source
@@ -344,6 +345,11 @@
     </script>
     <script>
         window.news = {
+            permissions: {
+                edit: "{{ auth()->guard('member')->user()->hasPermission('edit-news') }}",
+
+                delete: "{{ auth()->guard('member')->user()->hasPermission('delete-news') }}"
+            },
             gridUrl: "{{ routeWorkspace('workspace.news.all') }}",
         };
         $(function() {
@@ -382,8 +388,7 @@
                         });
                     }
                 },
-                  fields: [
-                    {
+                fields: [{
                         name: "title",
                         title: "{{ __('Title') }}",
                         type: "text",
@@ -391,9 +396,18 @@
                         align: "center",
                         sorting: true,
                         itemTemplate: function(value, item) {
-                            return `<img src="${item.image_path}" alt="${item.title}" style="max-width: 100px; max-height: 100px;"> ${item.title}`;
+                            return `<div class="d-flex align-items-center gap-3 p-2 border rounded-3 bg-white">
+    <img src="${item.image_path}"
+         alt="${item.title}"
+         class="rounded-3 flex-shrink-0"
+         style="width: 65px; height: 65px; object-fit: cover;">
+
+    <span class="fw-semibold text-dark small lh-lg">
+        ${item.title}
+    </span>
+</div>`;
                         },
-                        filtering: true
+                        filtering: false
                     },
                     {
                         name: "author",
@@ -422,16 +436,69 @@
                         sorting: false,
                         filtering: false
                     },
-                    // {
-                    //     name: "id",
-                    //     title: "{{ __('Actions') }}",
-                    //     sorting: false,
-                    //     filtering: false,
-                    //     width: 100,
-                    //     itemTemplate: function(value, item) {
+                    {
+                        name: "id",
+                        title: "{{ __('Actions') }}",
+                        sorting: false,
+                        filtering: false,
+                        width: 100,
+                        itemTemplate: function(value, item) {
+                            let $container = $("<div>")
+                                .addClass("btn-group matla-actions");
+                            let $toggle = $("<button>", {
+                                type: "button",
+                                class: "btn matla-action-toggle",
+                                "data-toggle": "dropdown",
+                                "aria-haspopup": true,
+                                "aria-expanded": false
+                            }).append(
+                                $("<i>").addClass("fas fa-ellipsis-h")
+                            );
+                            let $menu = $("<div>")
+                                .addClass("dropdown-menu dropdown-menu-right");
+                            if (window.news.permissions.edit) {
+                                let $edit = $("<a>", {
+                                        href: "javascript:void(0)",
+                                        class: "dropdown-item edit-episode",
+                                        edit_id: item.id,
+                                        "data-toggle": "modal",
+                                        "data-target": "#addEpisodeModal"
+                                    })
+                                    .append(
+                                        $("<i>").addClass("fas fa-edit")
+                                    )
+                                    .append(" {{ __('Edit') }}");
 
-                    //     }
-                    // }
+                                $menu.append($edit);
+                            }
+                            if (window.news.permissions.delete) {
+                                let $delete = $("<a>", {
+                                        href: "javascript:void(0)",
+
+                                        class: "dropdown-item delete-news",
+                                        delete_id: item.id
+                                    })
+                                    .append(
+                                        $("<i>").addClass("fas fa-trash")
+                                    )
+                                    .append("{{ __('Delete') }}");
+
+                                $menu.append($delete);
+                            }
+                            let $details = $("<a>", {
+                                    href: "javascript:void(0)",
+                                    class: "dropdown-item details-news",
+                                    content_slug: item.slug
+                                })
+                                .append(
+                                    $("<i>").addClass("fas fa-eye")
+                                )
+                                .append(" {{ __('News Details') }}");
+                            $menu.append($details);
+                            $container.append($toggle).append($menu);
+                            return $container;
+                        }
+                    }
                 ]
             });
         });
