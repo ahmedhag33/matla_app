@@ -83,7 +83,7 @@ abstract class ContentService
     /**
      * Get the details of the content based on the slug.
      *
-     * @return array
+     * @return array|\Illuminate\Http\JsonResponse
      */
     public function getDetails()
     {
@@ -97,6 +97,16 @@ abstract class ContentService
             $contentSlug = request()->input($stringSlug);
             // search for the content by slug
             $content = $this->model::with(['sources', 'author'])->where('slug', $contentSlug)->firstOrFail();
+            // If the request is an AJAX request, return the rendered content view
+            if (request()->ajax()) {
+                return $this->returnData([
+                    'contentRender' => view('workspace.news.data', [
+                        'data' => $content,
+                        'slug' => $contentSlug,
+                        'string_slug' => $stringSlug
+                    ])->render()
+                ]);
+            }
         }
         // Return the content details including slug and string slug
         return [

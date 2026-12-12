@@ -141,6 +141,31 @@
                     });
                 }
             });
+            $(document).on('click', '.details-news', function() {
+                let contentSlug = $(this).attr('content_slug');
+                $.ajax({
+                    url: "{{ url()->current() }}",
+                    method: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    data: {
+                        [string_slug]: contentSlug
+                    },
+                    success: function(data) {
+                        $('#details-news').modal('show');
+                        $('.news-details-container').html(data.contentRender);
+                        let newUrl = new URL(window.location.href);
+                        newUrl.searchParams.set(string_slug, contentSlug);
+                        history.pushState(null, '', newUrl);
+                    }
+                });
+            });
+            $(document).on('click', '.close-details-news', function() {
+                let newUrl = new URL(window.location.href);
+                newUrl.searchParams.delete(string_slug);
+                history.pushState(null, '', newUrl);
+            });
         });
     </script>
     <script>

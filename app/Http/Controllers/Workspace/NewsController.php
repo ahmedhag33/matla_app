@@ -39,11 +39,15 @@ class NewsController extends Controller
     /**
      * Display a listing of the news.
      *
-     * @return \Illuminate\View\View
+     * @return \Illuminate\View\View|\Illuminate\Http\JsonResponse
      */
     public function index()
     {
         $data = $this->contentService->getDetails();
+
+        if ($data instanceof \Illuminate\Http\JsonResponse) {
+            return $data;
+        }
         // Pass the content details to the view
         return view('workspace.news.index', $data);
     }
