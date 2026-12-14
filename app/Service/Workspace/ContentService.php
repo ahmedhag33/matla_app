@@ -5,6 +5,7 @@ namespace App\Service\Workspace;
 use App\Http\Requests\Workspace\NewsRequest;
 use App\Service\Base\JsonAPIMessages;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 abstract class ContentService
 {
@@ -88,9 +89,25 @@ abstract class ContentService
      */
     public function delete(Request $request)
     {
+        $dir = new $this->model()->getTable();
+        // Construct the full path for the content's storage directory
+        $path = current_workspace()->slug . '/' . $dir;
+        // Get the ID of the content to be deleted
         $id = $request->input('id');
         // Find the content by ID and delete it
         $content = $this->model::findOrFail($id);
+        // Delete the content's image and attachments if they exist before deleting the content itself
+        if ($content->image_path) {
+            $imagePath = $path . '/' . $content->image_path;
+            // Delete the image file if it exists
+            Storage::disk('public')->delete($imagePath);
+        }
+        // Delete image attachments if they exist
+        if ($content->image_attachment) {
+            foreach ($content->image_attachment as $attachment) {
+                Storage::disk('public')->delete($path . '/' . $attachment);
+            }
+        }
         // Delete associated sources before deleting the content
         $content->delete();
         // Delete associated sources before deleting the content
