@@ -81,6 +81,27 @@ abstract class ContentService
         ]);
     }
     /**
+     * Delete the content based on the provided ID.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function delete(Request $request)
+    {
+        $id = $request->input('id');
+        // Find the content by ID and delete it
+        $content = $this->model::findOrFail($id);
+        // Delete associated sources before deleting the content
+        $content->delete();
+        // Delete associated sources before deleting the content
+        $content->sources()->delete();
+        // return the response after deletion
+        return $this->returnData([
+            'error' => false,
+            'message' => 'Content deleted successfully.'
+        ]);
+    }
+    /**
      * Get the details of the content based on the slug.
      *
      * @return array|\Illuminate\Http\JsonResponse

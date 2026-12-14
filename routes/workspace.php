@@ -209,5 +209,8 @@ Route::prefix('{slug}/workspace')->middleware(['member-not-authenticate', 'membe
         // add route to create or update a news item
         Route::post('/', 'createOrUpdate')->name('workspace.news.create-or-update')
             ->middleware('check-member-permission:add-news');
+        // add route to delete a news item
+        Route::delete('/delete-news', 'delete')->name('workspace.news.delete')
+            ->middleware('check-member-permission:delete-news');
     });
 });

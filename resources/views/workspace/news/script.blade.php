@@ -166,6 +166,38 @@
                 newUrl.searchParams.delete(string_slug);
                 history.pushState(null, '', newUrl);
             });
+            $(document).on('click', '.delete-news', function() {
+                Swal.fire({
+                    title: "<b>{{ __('Do you Are Delete') }}</b>",
+                    icon: "warning",
+                    iconColor: "#17233C",
+                    showCancelButton: true,
+                    confirmButtonColor: "#17233C",
+                    cancelButtonColor: "#F59E0B",
+                    confirmButtonText: "{{ __('Delete') }}",
+                    cancelButtonText: "{{ __('Cancel') }}"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        var id = $(this).attr('delete_id');
+                        $.ajax({
+                            type: 'DELETE',
+                            url: "{{ routeWorkspace('workspace.news.delete') }}",
+                            dataType: 'json',
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                'id': id,
+                            },
+                            error: function(xhr) {
+                                toastr.error(xhr.responseJSON.message ||
+                                    "{{ __('An unexpected error occurred.') }}");
+                            },
+                            success: function(data) {
+                                $('#news-list').jsGrid('loadData');
+                            }
+                        });
+                    }
+                });
+            });
         });
     </script>
     <script>
