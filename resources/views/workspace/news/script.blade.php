@@ -318,6 +318,65 @@
                     }
                 });
             });
+            $(document).on('click', '.delete-image-path', function() {
+
+                let button = $(this);
+                let row = button.closest('.row');
+                let fileName = row.find('.image-path').val();
+
+                if (!fileName) {
+                    row.remove();
+                    return;
+                }
+                $.ajax({
+                    url: "{{ routeWorkspace('workspace.news.destroy-file') }}",
+                    method: "DELETE",
+                    headers: {
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                        "Accept": "application/json"
+                    },
+                    data: {
+                        news_file: fileName
+                    },
+                    success: function(response) {
+                        row.remove();
+                        $('.new-fileinput-button').show();
+                    },
+                    error: function(xhr) {
+                        console.error(xhr.responseJSON);
+                        alert('حدث خطأ أثناء حذف المرفق');
+                    }
+                });
+
+            });
+            $(document).on('click', '.delete', function() {
+                let button = $(this);
+                let row = button.closest('.row');
+                let fileName = row.find('.file-name').val();
+                if (!fileName) {
+                    row.remove();
+                    return;
+                }
+                $.ajax({
+                    url: "{{ routeWorkspace('workspace.news.destroy-file') }}",
+                    method: "DELETE",
+                    headers: {
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                        "Accept": "application/json"
+                    },
+                    data: {
+                        news_file: fileName
+                    },
+                    success: function(response) {
+                        row.remove();
+                        $('.new-fileinput-button').show();
+                    },
+                    error: function(xhr) {
+                        console.error(xhr.responseJSON);
+                        alert('حدث خطأ أثناء حذف المرفق');
+                    }
+                });
+            });
         });
     </script>
     <script>
