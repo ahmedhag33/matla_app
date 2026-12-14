@@ -172,8 +172,8 @@ class News extends Model
     public function publishedAtFormatted(): Attribute
     {
         return Attribute::make(
-            get: fn() => $this->published_at->locale('ar')->translatedFormat('l j F Y')
-                . '  ' . timeFormat($this->published_at),
+            get: fn() => $this->published_at ? $this->published_at->locale('ar')->translatedFormat('l j F Y')
+                . '  ' . timeFormat($this->published_at) : null,
         );
     }
     /**

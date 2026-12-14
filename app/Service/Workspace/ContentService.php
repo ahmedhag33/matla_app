@@ -81,6 +81,17 @@ abstract class ContentService
             'url' => routeWorkspace($this->getRouteName(), [new $this->model()->getTable() . '_slug' => $create->slug])
         ]);
     }
+    public function getById(Request $request)
+    {
+        $id = $request->input('id');
+        // Build the query to fetch the content by ID with its related sources and author
+        $data = $this->model::with(['sources', 'author'])->findOrFail($id);
+        // Return the response with the fetched content data
+        return $this->returnData([
+            'error' => false,
+            'data' => $data
+        ]);
+    }
     /**
      * Delete the content based on the provided ID.
      *

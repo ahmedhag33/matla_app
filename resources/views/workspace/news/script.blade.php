@@ -198,6 +198,126 @@
                     }
                 });
             });
+            $(document).on('click', '.edit-news', function() {
+                let newsId = $(this).attr('edit_id');
+                $.ajax({
+                    url: "{{ routeWorkspace('workspace.news.getbyId') }}",
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    data: {
+                        id: newsId,
+                        _token: "{{ csrf_token() }}"
+                    },
+                    success: function(data) {
+                        $('#add-news').modal('show');
+                        $('#add-news-form input[name="id"]').val(data.data.id);
+                        $('#add-news-form input[name="title"]').val(data.data.title);
+                        $('#add-news-form textarea[name="summary"]').val(data.data.summary);
+                        $('#content').summernote('code', data.data.content);
+                        if (data.data.image_path) {
+                            var $preview = $(previewTemplateImage);
+                            $preview.attr('id', 'image-path-template');
+                            $preview.find('img[data-dz-thumbnail]').attr({
+                                src: data.data.image_path_to_url,
+                                width: 100,
+                                height: 100
+                            }).css('object-fit', 'cover');
+                            $preview.find('.image-path').val(data.data.image_path);
+                            $('#image-path-preview').append($preview);
+                            $('.new-fileinput-button').hide();
+                            $('#image-path-preview').show();
+                        }
+                        let sources = data.data.sources;
+                        let editRow = '';
+                        if (sources && sources.length > 0) {
+                            $('#sources-container').empty();
+
+                            sources.forEach(function(value, key) {
+                                let editRow = `
+            <div class="source-item">
+                <div class="d-flex justify-content-end mb-2">
+                    <button type="button" class="btn btn-danger delete-source">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <table class="table source-table">
+                    <tbody>
+                        <tr>
+                            <th scope="row">
+                                {{ __('Source') }} <span class="text-danger">*</span>
+                            </th>
+                            <td>
+                                <div class="form-group">
+                                    <input type="text" name="sources[${key}][title]"
+                                        class="details-input"
+                                        placeholder="{{ __('Enter News Source') }}"
+                                        value="${value.title ?? ''}">
+                                    <span class="error text-danger" data-error-for="sources[${key}][title]"></span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">{{ __('Description') }}</th>
+                            <td>
+                                <div class="form-group">
+                                    <textarea name="sources[${key}][description]"
+                                        placeholder="{{ __('Enter Description Source') }}"
+                                        class="form-control">${value.description ?? ''}</textarea>
+                                    <span class="error text-danger" data-error-for="sources[${key}][description]"></span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">{{ __('Url') }}</th>
+                            <td>
+                                <div class="form-group">
+                                    <input type="url" name="sources[${key}][url]"
+                                        class="details-input"
+                                        value="${value.url ?? ''}">
+                                    <span class="error text-danger" data-error-for="sources[${key}][url]"></span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>`;
+
+                                $('#sources-container').append(editRow);
+                            });
+                        }
+                        if (data.data.image_attachment && data.data.image_attachment.length >
+                            0) {
+
+                            let imageAttachment = data.data.image_attachment;
+                            let imageAttachmentToUrl = data.data.image_attachment_to_url;
+
+                            $('#previews').empty();
+
+                            imageAttachment.forEach(function(value, key) {
+
+                                let $preview = $(previewTemplate);
+
+                                $preview.find('img[data-dz-thumbnail]').attr({
+                                    src: imageAttachmentToUrl[key],
+                                    width: 100,
+                                    height: 100
+                                }).css('object-fit', 'cover');
+
+                                $preview.find('.file-name').val(value);
+
+                                $preview.find('[data-dz-name]').text(value.split('/')
+                                    .pop());
+
+                                $preview.find('[data-dz-size]').remove();
+
+                                $('#previews').append($preview);
+                            });
+                        }
+                    }
+                });
+            });
         });
     </script>
     <script>
@@ -516,7 +636,7 @@
                             if (window.news.permissions.edit) {
                                 let $edit = $("<a>", {
                                         href: "javascript:void(0)",
-                                        class: "dropdown-item edit-episode",
+                                        class: "dropdown-item edit-news",
                                         edit_id: item.id,
                                         "data-toggle": "modal",
                                         "data-target": "#addEpisodeModal"

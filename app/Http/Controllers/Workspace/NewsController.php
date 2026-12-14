@@ -159,4 +159,21 @@ class NewsController extends Controller
             return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred while deleting the news item.'));
         }
     }
+    /**
+     * Get a news item by its ID.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \Exception
+     */
+    public function getbyId(Request $request)
+    {
+        try {
+            return $this->contentService->getbyId($request);
+        } catch (\Exception $e) {
+            Log::channel('app')->error($e->getMessage(), ['line' => $e->getLine(), 'file' => $e->getFile(), 'trace' => $e->getTraceAsString(), 'message' => $e->getMessage()]);
+            // Log the error and return a JSON response with an error message
+            return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred while retrieving the news item.'));
+        }
+    }
 }

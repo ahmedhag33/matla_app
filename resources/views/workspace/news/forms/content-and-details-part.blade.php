@@ -1,7 +1,7 @@
  <div id="content-and-details-part" class="content active" role="tabpanel"
      aria-labelledby="content-and-details-part-trigger">
      <div class="content-details-wrapper">
-
+        <input type="hidden" name="id" value="">
          <div class="form-group">
              <label class="details-label">
                  {{ __('News Title') }} <span class="required">*</span>
@@ -41,7 +41,7 @@
          <div class="table table-striped files" id="image-path-preview">
              <div id="image-path-template" class="row mt-2">
                  <div class="col-auto">
-                     <span class="preview"><img src="data:," alt="" data-dz-thumbnail /></span>
+                     <span class="preview" id="preview-image"><img src="data:," alt="" data-dz-thumbnail /></span>
                  </div>
                  <input type="hidden" name="image_path" class="image-path"/>
                  <div class="col d-flex align-items-center">
