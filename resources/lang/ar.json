@@ -1503,5 +1503,6 @@
     "Published By": "نشر بواسطة",
     "Created By": "تم الإنشاء بواسطة",
     "Created at": "تاريخ الإنشاء",
-    "Cannot delete news": "لا يمكن حذف الخبر"
+    "Cannot delete news": "لا يمكن حذف الخبر",
+    "Topics": "الموضوعات"
 }

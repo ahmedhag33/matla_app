@@ -89,7 +89,18 @@
                                       </a>
                                   </li>
                               @endif
-
+                          </ul>
+                          <ul class="nav nav-treeview">
+                              @if (auth()->guard('member')->user()->hasPermission('view-topics'))
+                                  <li class="nav-item">
+                                      <a href=""
+                                          class="nav-link text-white">
+                                          <img src="{{ asset('public/img/pen-solid-full.svg') }}"
+                                              alt="Topics" style="width: 30px;">
+                                          <p>{{ __('Topics') }}</p>
+                                      </a>
+                                  </li>
+                              @endif
                           </ul>
                       </li>
                   @endif
