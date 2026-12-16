@@ -12,6 +12,7 @@ use App\Http\Controllers\Workspace\NewsController;
 use App\Http\Controllers\Workspace\ProgramController;
 use App\Http\Controllers\Workspace\SegmentController;
 use App\Http\Controllers\Workspace\TasksController;
+use App\Http\Controllers\Workspace\TopicController;
 use App\Http\Controllers\Workspace\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -215,5 +216,31 @@ Route::prefix('{slug}/workspace')->middleware(['member-not-authenticate', 'membe
         // add route to get a news item by its ID
         Route::post('/getbyId', 'getbyId')->name('workspace.news.getbyId')
             ->middleware('check-member-permission:view-news');
+    });
+    Route::prefix('topics')->controller(TopicController::class)->group(function () {
+        // add route to display the list of topics
+        Route::get('/', 'index')->name('workspace.topics.index')
+            ->middleware(['check-member-permission:view-topics']);
+        // add route to retrieve all topics
+        Route::get('/all', 'all')->name('workspace.topics.all')
+            ->middleware(['check-member-permission:view-topics']);
+        // add route to handle topic file upload
+        Route::post('/upload', 'uploadFile')->name('workspace.topics.upload')
+            ->middleware(['check-member-permission:add-topics', 'check-workspace-stroage-exit:topics']);
+        // add route to delete a topic file
+        Route::delete('/delete', 'deleteFile')->name('workspace.topics.destroy-file')
+            ->middleware(['check-member-permission:add-topics']);
+        // add route to validate a specific step of the topic form
+        Route::post('/validate/{topicsStep}', 'validateStep')->name('workspace.topics.step')
+            ->middleware('check-member-permission:add-topics');
+        // add route to create or update a topic
+        Route::post('/', 'createOrUpdate')->name('workspace.topics.create-or-update')
+            ->middleware('check-member-permission:add-topics');
+        // add route to delete a topic
+        Route::delete('/delete-topics', 'delete')->name('workspace.topics.delete')
+            ->middleware('check-member-permission:delete-topics');
+        // add route to get a topic by its ID
+        Route::post('/getbyId', 'getbyId')->name('workspace.topics.getbyId')
+            ->middleware('check-member-permission:view-topics');
     });
 });

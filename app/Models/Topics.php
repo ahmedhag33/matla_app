@@ -5,13 +5,14 @@ namespace App\Models;
 use App\Service\Enum\Crud;
 use App\Service\Enum\NewsStatus;
 use App\Service\Layouts\GenralStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use App\Service\Database\LogsActivity;
 
 class Topics extends Model
 {
-    use GenralStatus , LogsActivity;
+    use GenralStatus, LogsActivity;
     /**
      * The table associated with the model.
      *
@@ -57,16 +58,16 @@ class Topics extends Model
         // Automatically set the create_by and update_by fields
         static::creating(function ($topic) {
             // Set the created_by field to the currently authenticated member's ID if available
-            if (auth()->guard('members')->check()) {
-                $topic->created_by = auth()->guard('members')->user()->id;
+            if (auth()->guard('member')->check()) {
+                $topic->created_by = auth()->guard('member')->user()->id;
             }
             // Set the workspace_id field to the current workspace's ID
             $topic->workspace_id = current_workspace()->id;
         });
         // Automatically set the update_by field
         static::updating(function ($topic) {
-            if (auth()->guard('members')->check()) {
-                $topic->updated_by = auth()->guard('members')->user()->id;
+            if (auth()->guard('member')->check()) {
+                $topic->updated_by = auth()->guard('member')->user()->id;
             }
         });
     }
@@ -137,6 +138,17 @@ class Topics extends Model
         return $this->morphMany(Sources::class, 'sourceable');
     }
     /**
+     * Scope a query to only include news created by the currently authenticated member.
+     *
+     * @param  Builder $query
+     * @return Builder
+     */
+    public function scopeIsCreatedBy(Builder $query)
+    {
+        return $query->where('created_by', auth()->guard('member')->user()->id)
+            ->orWhere('updated_by', auth()->guard('member')->user()->id);
+    }
+    /**
      * Get the created_at attribute value.
      *
      * @return Attribute
@@ -168,8 +180,8 @@ class Topics extends Model
     public function publishedAtFormatted(): Attribute
     {
         return Attribute::make(
-            get: fn() => $this->published_at->locale('ar')->translatedFormat('l j F Y')
-                . '  ' . timeFormat($this->published_at),
+            get: fn() => $this->published_at ? $this->published_at->locale('ar')->translatedFormat('l j F Y')
+                . '  ' . timeFormat($this->published_at) : null,
         );
     }
     /**
@@ -189,5 +201,39 @@ class Topics extends Model
                 default => $this->status,
             },
         );
+    }
+    /**
+     * Interact with the imagePathToUrl attribute.
+     *
+     * @return Attribute
+     */
+    public function imagePathToUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => asset(
+                'storage/app/public/' . current_workspace()->slug . '/' . new self()->getTable() . '/' .
+                ($this->image_path ?: 'default.jpg')
+            )
+        );
+    }
+    /**
+     * Interact with the image_attachment attribute.
+     *
+     * @return Attribute
+     */
+    public function imageAttachmentToUrl(): Attribute
+    {
+        return Attribute::make(get: function () {
+            $data = [];
+            // Convert each image attachment path to a full storage path
+            foreach ($this->image_attachment as $key => $value) {
+                $data[$key] = asset(
+                    'storage/app/public/' . current_workspace()->slug . '/' . new self()->getTable() . '/' .
+                    ($value ?: 'default.jpg')
+                );
+            }
+            // Return the array of full storage paths for image attachments
+            return $data;
+        });
     }
 }

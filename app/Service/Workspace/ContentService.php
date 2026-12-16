@@ -2,9 +2,8 @@
 
 namespace App\Service\Workspace;
 
-use App\Http\Requests\Workspace\NewsRequest;
-use App\Service\Base\JsonAPIMessages;
 use Illuminate\Http\Request;
+use App\Service\Base\JsonAPIMessages;
 use Illuminate\Support\Facades\Storage;
 
 abstract class ContentService
@@ -42,10 +41,10 @@ abstract class ContentService
     /**
      * Create or update the content.
      *
-     * @param NewsRequest $request
+     * @param Request $request
      * @throws \Exception
      */
-    public function createOrUpdate(NewsRequest $request)
+    public function createOrUpdate(Request $request)
     {
         $create = (object) runTransaction(function () use ($request) {
             // Create or update the news item based on the request data/ input

@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use App\Models\Member;
+use App\Service\Database\LogsActivity;
 use App\Service\Enum\Crud;
 use App\Service\Enum\NewsStatus;
 use App\Service\Layouts\GenralStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
-use App\Service\Database\LogsActivity;
 
 class News extends Model
 {
@@ -143,10 +144,10 @@ class News extends Model
     /**
      * Scope a query to only include news created by the currently authenticated member.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder $query
-     * @return \Illuminate\Database\Eloquent\Builder
+     * @param  Builder $query
+     * @return Builder
      */
-    public function scopeIsCreatedBy($query)
+    public function scopeIsCreatedBy(Builder $query)
     {
         return $query->where('created_by', auth()->guard('member')->user()->id)
             ->orWhere('updated_by', auth()->guard('member')->user()->id);
@@ -214,7 +215,7 @@ class News extends Model
     {
         return Attribute::make(
             get: fn() => asset(
-                'storage/app/public/' . current_workspace()->slug . '/news/' .
+                'storage/app/public/' . current_workspace()->slug . '/' . new self()->getTable() . '/' .
                 ($this->image_path ?: 'default.jpg')
             )
         );
@@ -231,7 +232,7 @@ class News extends Model
             // Convert each image attachment path to a full storage path
             foreach ($this->image_attachment as $key => $value) {
                 $data[$key] = asset(
-                    'storage/app/public/' . current_workspace()->slug . '/news/' .
+                    'storage/app/public/' . current_workspace()->slug . '/' . new self()->getTable() . '/' .
                     ($value ?: 'default.jpg')
                 );
             }

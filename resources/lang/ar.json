@@ -1504,5 +1504,17 @@
     "Created By": "تم الإنشاء بواسطة",
     "Created at": "تاريخ الإنشاء",
     "Cannot delete news": "لا يمكن حذف الخبر",
-    "Topics": "الموضوعات"
+    "Topics": "الموضوعات",
+    "Topic Title": "عنوان الموضوع",
+    "Topic Summary": "ملخص الموضوع",
+    "Enter Topic Title": "أدخل عنوان الموضوع",
+    "Enter Topic Summary": "أدخل ملخص الموضوع",
+    "Topic Content": "محتوى الموضوع",
+    "Enter Topic Content": "أدخل محتوى الموضوع",
+    "Add Photo Topic": "إضافة صورة الموضوع",
+    "Manage topics and updates.": "إدارة الموضوعات والتحديثات.",
+    "Add Topic": "إضافة موضوع",
+    "No Topic Found": "لا توجد موضوعات",
+    "Topic Details": "تفاصيل الموضوع",
+    "Cannot delete topic": "لا يمكن حذف الموضوع"
 }
