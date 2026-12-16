@@ -67,30 +67,19 @@
                   </figure>
 
                   <section class="summary-box">
-                      <h2 class="section-title">ملخص الخبر</h2>
+                      <h2 class="section-title">ملخص الموضوع</h2>
                       <p>
                           {{ $data->summary }}
                       </p>
                   </section>
 
                   <section class="article-section">
-                      <h2 class="section-title">نص الخبر</h2>
+                      <h2 class="section-title">نص الموضوع</h2>
                       <div class="article-text">
                           {!! $data->content !!}
                       </div>
                   </section>
               </article>
           </div>
-
-          <footer class="news-actions">
-              <button class="btn btn-light" type="button">إغلاق <span aria-hidden="true">×</span></button>
-              <div class="action-group">
-                  <button class="btn btn-outline" type="button"><span aria-hidden="true">▣</span>
-                      طباعة</button>
-                  <button class="btn btn-primary" type="button"><span aria-hidden="true">✎</span>
-                      تعديل
-                      الخبر</button>
-              </div>
-          </footer>
       </main>
   @endif

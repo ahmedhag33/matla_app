@@ -57,6 +57,8 @@ class Topics extends Model
         parent::booted();
         // Automatically set the create_by and update_by fields
         static::creating(function ($topic) {
+            // Generate a slug from the title
+            $topic->slug = uniqid();
             // Set the created_by field to the currently authenticated member's ID if available
             if (auth()->guard('member')->check()) {
                 $topic->created_by = auth()->guard('member')->user()->id;
