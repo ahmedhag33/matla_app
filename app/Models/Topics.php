@@ -45,7 +45,9 @@ class Topics extends Model
         'created_at_formatted',
         'updated_at_formatted',
         'published_at_formatted',
-        'status_to_string'
+        'status_to_string',
+        'image_path_to_url',
+        'image_attachment_to_url'
     ];
     /**
      * The "booting" method of the model.
