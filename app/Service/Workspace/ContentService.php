@@ -202,6 +202,7 @@ abstract class ContentService
         $news = $query
             ->skip(($pageIndex - 1) * $pageSize)
             ->take($pageSize)
+            ->isCreatedBy()
             ->get();
         // Map the news items to the desired data structure
         $data = $news->map(function ($item) {

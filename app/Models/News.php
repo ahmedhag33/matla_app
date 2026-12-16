@@ -141,6 +141,17 @@ class News extends Model
         return $this->morphMany(Sources::class, 'sourceable');
     }
     /**
+     * Scope a query to only include news created by the currently authenticated member.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeIsCreatedBy($query)
+    {
+        return $query->where('created_by', auth()->guard('member')->user()->id)
+            ->orWhere('updated_by', auth()->guard('member')->user()->id);
+    }
+    /**
      * Get the created_at attribute value.
      *
      * @return Attribute
