@@ -1516,5 +1516,6 @@
     "Add Topic": "إضافة موضوع",
     "No Topic Found": "لا توجد موضوعات",
     "Topic Details": "تفاصيل الموضوع",
-    "Cannot delete topic": "لا يمكن حذف الموضوع"
+    "Cannot delete topic": "لا يمكن حذف الموضوع",
+    "Task": "المهمة"
 }

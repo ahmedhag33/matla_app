@@ -172,7 +172,7 @@ abstract class ContentService
      */
     public function all(Request $request)
     {
-        $query = $this->model::with(['sources', 'author']);
+        $query = $this->model::with(['sources', 'author','task']);
         // Get the total count of the filtered results
         $counts = (clone $query)->count();
         // Sorting
@@ -213,6 +213,7 @@ abstract class ContentService
                 'status' => $item->status_to_string,
                 'created_at' => $item->created_at_formatted,
                 'author' => $item->author ? $item->author->name : null,
+                'task' => $item->task ? $item->task->title : null,
             ];
         });
         return $this->returnData([
