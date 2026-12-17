@@ -99,7 +99,7 @@ class Tasks extends Model
     protected static function booted()
     {
         parent::booted();
-
+        // Set default values for content_id and other attributes if necessary.
         static::creating(function ($task) {
             $task->slug = str()->uuid();
             // Set the created_by attribute to the currently authenticated member's ID if available.
@@ -109,8 +109,6 @@ class Tasks extends Model
             $task->status = TaskEnum::PENDING->value;
             // Set the workspace ID to the current workspace.
             $task->workspace_id = current_workspace()->id;
-            // Set the content ID to 0 initially.
-            $task->content_id = 0;
         });
         // Apply the current workspace scope globally.
         static::addGlobalScope(new CurrentWorkspaceScope());
