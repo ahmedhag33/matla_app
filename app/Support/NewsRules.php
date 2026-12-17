@@ -17,7 +17,18 @@ class NewsRules implements RulesInterface
         return match ($step) {
             1 => [
                 'table' => ['required', 'string', Rule::in(['news', 'topics', 'researchs'])],
-                'task_id' => ['required', 'string', Rule::exists('tasks', 'id')->where('content_type', request()->input('table')),Rule::unique('tasks', 'id')->where('content_type', request()->input('table'))],
+                'task_id' => [
+                    'required',
+                    'string',
+                    Rule::exists('tasks', 'id')
+                        ->where(function ($query) {
+                                $query->whereNull('content_id')
+                                ->orWhere(function ($query) {
+                                    $query->where('content_id', request()->input('id'))
+                                    ->where('content_type', request()->input('table'));
+                                });
+                            })
+                ],
                 'title' => ['required', 'string', 'max:255'],
                 'summary' => ['required', 'string'],
                 'content' => ['required', 'string'],

@@ -657,6 +657,15 @@
                         filtering: false
                     },
                     {
+                        name: "task",
+                        title: "{{ __('Task') }}",
+                        type: "text",
+                        width: "10%",
+                        align: "center",
+                        sorting: false,
+                        filtering: false
+                    },
+                    {
                         name: "id",
                         title: "{{ __('Actions') }}",
                         sorting: false,

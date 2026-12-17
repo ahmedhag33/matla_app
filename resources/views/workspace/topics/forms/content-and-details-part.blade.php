@@ -1,7 +1,8 @@
  <div id="content-and-details-part" class="content active" role="tabpanel"
      aria-labelledby="content-and-details-part-trigger">
      <div class="content-details-wrapper">
-        <input type="hidden" name="id" value="">
+         <input type="hidden" name="id" value="">
+         <input type="hidden" name="table" value="{{ $table }}">
          <div class="form-group">
              <label class="details-label">
                  {{ __('Topic Title') }} <span class="required">*</span>
@@ -10,7 +11,16 @@
              <input type="text" name="title" class="details-input" placeholder="{{ __('Enter Topic Title') }}">
              <span class="error text-danger" data-error-for="title"></span>
          </div>
-
+         <div class="select-wrapper">
+             <select name="task_id" id="task_id" class="task-select" required>
+                 <option value="">{{ __('Task') }}</option>
+                 @foreach ($tasks as $task)
+                     <option value="{{ $task->id }}">{{ $task->title }}</option>
+                 @endforeach
+             </select>
+             <span class="field-icon"><i class="icon-arrow-down"></i></span>
+             <span class="text-danger" data-error="task_id"></span>
+         </div>
          <!-- تفاصيل الموضوع -->
          <div class="form-group">
              <label class="details-label">
@@ -41,9 +51,10 @@
          <div class="table table-striped files" id="image-path-preview">
              <div id="image-path-template" class="row mt-2">
                  <div class="col-auto">
-                     <span class="preview" id="preview-image"><img src="data:," alt="" data-dz-thumbnail /></span>
+                     <span class="preview" id="preview-image"><img src="data:," alt=""
+                             data-dz-thumbnail /></span>
                  </div>
-                 <input type="hidden" name="image_path" class="image-path"/>
+                 <input type="hidden" name="image_path" class="image-path" />
                  <div class="col d-flex align-items-center">
                      <p class="mb-0">
                          <span class="lead" data-dz-name></span>

@@ -142,7 +142,7 @@ abstract class ContentService
     {
         $table = new $this->model()->getTable();
         // Get all tasks associated with the current content type
-        $task = Tasks::where('content_type', $table)->get();
+        $task = Tasks::where('content_type', $table)->whereNull('content_id')->get();
         // Construct the string slug based on the table name
         $stringSlug = $table . '_slug';
         // Initialize the content variable
