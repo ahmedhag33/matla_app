@@ -14,7 +14,7 @@
             </div>
 
             <div class="modal-body">
-                <div class="card-body p-0 news-details-container">
+                <div class="card-body p-0 topic-details-container">
                     @include('workspace.topics.data')
                 </div>
             </div>

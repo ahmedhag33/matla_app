@@ -2,6 +2,7 @@
 
 namespace App\Service\Workspace;
 
+use App\Models\Tasks;
 use Illuminate\Http\Request;
 use App\Service\Base\JsonAPIMessages;
 use Illuminate\Support\Facades\Storage;
@@ -135,7 +136,11 @@ abstract class ContentService
      */
     public function getDetails()
     {
-        $stringSlug = new $this->model()->getTable() . '_slug';
+        $table = new $this->model()->getTable();
+        // Get all tasks associated with the current content type
+        $task = Tasks::where('content_type', $table)->get();
+        // Construct the string slug based on the table name
+        $stringSlug = $table . '_slug';
         // Initialize the content variable
         $content = null;
         // Initialize the content slug variable
@@ -148,7 +153,7 @@ abstract class ContentService
             // If the request is an AJAX request, return the rendered content view
             if (request()->ajax()) {
                 return $this->returnData([
-                    'contentRender' => view('workspace.news.data', [
+                    'contentRender' => view('workspace.' . $table . '.data', [
                         'data' => $content,
                         'slug' => $contentSlug,
                         'string_slug' => $stringSlug
@@ -161,7 +166,8 @@ abstract class ContentService
             'error' => false,
             'data' => $content,
             'slug' => $contentSlug,
-            'string_slug' => $stringSlug
+            'string_slug' => $stringSlug,
+            'tasks' => $task
         ];
     }
     /**
@@ -172,7 +178,7 @@ abstract class ContentService
      */
     public function all(Request $request)
     {
-        $query = $this->model::with(['sources', 'author','task']);
+        $query = $this->model::with(['sources', 'author', 'task']);
         // Get the total count of the filtered results
         $counts = (clone $query)->count();
         // Sorting
