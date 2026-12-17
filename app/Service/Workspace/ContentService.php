@@ -59,6 +59,10 @@ abstract class ContentService
                     'image_attachment' => $request->input('image_attachment', [])
                 ]
             );
+            // Associate the news item with the specified task and update the content_id in the pivot table
+            Tasks::where('id', $request->input('task_id'))
+                ->where('content_type', $request->input('table'))
+                ->update(['content_id' => $news->id]);
             // Delete existing sources before adding new ones
             $news->sources()->delete();
             // Add new sources if provided in the request
@@ -167,7 +171,8 @@ abstract class ContentService
             'data' => $content,
             'slug' => $contentSlug,
             'string_slug' => $stringSlug,
-            'tasks' => $task
+            'tasks' => $task,
+            'table' => $table
         ];
     }
     /**

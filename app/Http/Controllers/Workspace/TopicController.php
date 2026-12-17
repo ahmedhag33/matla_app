@@ -44,7 +44,7 @@ class TopicController extends Controller
     public function index()
     {
         $data = $this->contentService->getDetails();
-
+        // If the request is an AJAX request, return the rendered content view
         if ($data instanceof \Illuminate\Http\JsonResponse) {
             return $data;
         }

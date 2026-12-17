@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use Illuminate\Validation\Rule;
+
 class NewsRules implements RulesInterface
 {
     /**
@@ -14,6 +16,8 @@ class NewsRules implements RulesInterface
     {
         return match ($step) {
             1 => [
+                'table' => ['required', 'string', Rule::in(['news', 'topics', 'researchs'])],
+                'task_id' => ['required', 'string', Rule::exists('tasks', 'id')->where('content_type', request()->input('table')),Rule::unique('tasks', 'id')->where('content_type', request()->input('table'))],
                 'title' => ['required', 'string', 'max:255'],
                 'summary' => ['required', 'string'],
                 'content' => ['required', 'string'],
@@ -52,6 +56,12 @@ class NewsRules implements RulesInterface
             'summary.string' => __('The summary must be a string.'),
             'content.required' => __('The content field is required.'),
             'content.string' => __('The content must be a string.'),
+            'task_id.required' => __('The task field is required.'),
+            'task_id.string' => __('The task must be a string.'),
+            'task_id.exists' => __('The selected task is invalid.'),
+            'table.required' => __('The table field is required.'),
+            'table.string' => __('The table must be a string.'),
+            'table.in' => __('The selected table is invalid.'),
             'image_path.image' => __('The image must be an image.'),
             'image_path.mimes' => __('The image must be a file of type: jpeg, png, jpg, gif, svg.'),
             'sources.required' => __('The sources field is required.'),
