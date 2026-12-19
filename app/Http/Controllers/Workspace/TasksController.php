@@ -24,7 +24,7 @@ class TasksController extends Controller
     /**
      * Display a listing of the tasks.
      *
-     * @return \Illuminate\View\View
+     * @return \Illuminate\View\View|\Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -34,12 +34,14 @@ class TasksController extends Controller
         if (request()->has('task_slug')) {
             $taskSlug = request()->input('task_slug');
             // If a task slug is provided, attempt to retrieve the corresponding task.
-            if (filled($taskSlug)) {
-                $data = Tasks::with([
-                    'episode.program',
-                    'segment',
-                    'assignee'
-                ])->where('slug', $taskSlug)->first();
+            $data = Tasks::with([
+                'episode.program',
+                'segment',
+                'assignee'
+            ])->where('slug', $taskSlug)->first();
+            if (request()->ajax()) {
+                // Return the task details view as a JSON response for AJAX requests.
+                return $this->returnData(['html' => view('workspace.tasksManagment.tasks.data', compact('data', 'taskSlug'))->render()]);
             }
         }
         // Retrieve all programs to be used in the view.

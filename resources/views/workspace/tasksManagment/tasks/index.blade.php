@@ -288,13 +288,30 @@
             $(document).on('click', '.task-details', function(e) {
                 e.preventDefault();
                 var taskSlug = $(this).attr('task_slug');
-                var detailsUrl = "{{ url()->current() }}" + "?task_slug=" + taskSlug;
-                window.location.href = detailsUrl;
+                $.ajax({
+                    url: "{{ url()->current() }}",
+                    method: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    data: {
+                        'task_slug': taskSlug
+                    },
+                    success: function(data) {
+                        $('#show-task').modal('show');
+                        $('.show-task-body').html(data.html);
+                        let newUrl = new URL(window.location.href);
+                        newUrl.searchParams.set('task_slug', taskSlug);
+                        history.pushState(null, '', newUrl);
+                    }
+                });
             });
             $(document).on('click', '.close-details-task', function(e) {
                 e.preventDefault();
                 $('#show-task').modal('hide');
-                window.location.href = "{{ url()->current() }}";
+                let newUrl = new URL(window.location.href);
+                newUrl.searchParams.delete('task_slug');
+                history.pushState(null, '', newUrl);
             });
         });
     </script>
