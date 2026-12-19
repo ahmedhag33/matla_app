@@ -17,6 +17,7 @@ use App\Service\Enum\HttpStatusCode;
 use App\Service\Enum\TaskEnum;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class TasksController extends Controller
 {
@@ -430,7 +431,9 @@ class TasksController extends Controller
         } catch (\InvalidArgumentException $e) {
             return $this->errorException($e->getCode(), $e->getMessage());
         } catch (\Exception $e) {
-            return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, $e->getMessage());
+            Log::channel('app')->error($e->getMessage(), ['line' => $e->getLine(), 'file' => $e->getFile(), 'trace' => $e->getTraceAsString(), 'message' => $e->getMessage()]);
+            // Log the error and return a JSON response with an error message
+            return $this->errorException(HttpStatusCode::INTERNAL_SERVER_ERROR->value, __('An error occurred. Please try again.'));
         }
     }
 }
