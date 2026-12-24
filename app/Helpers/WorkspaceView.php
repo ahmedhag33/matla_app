@@ -4,6 +4,7 @@ namespace App\Helpers;
 
 use App\Models\Program;
 use App\Models\Episode;
+use App\Models\Tasks;
 
 class WorkspaceView
 {
@@ -30,5 +31,17 @@ class WorkspaceView
         $episode = Episode::find($episode_id);
         // Check if the episode exists and has segments
         return $episode ? $episode->segments()->exists() : false;
+    }
+    /**
+     * Check if a task has content.
+     *
+     * @param int $task_id
+     * @return bool
+     */
+    public static function check_tasks_has_content($task_id)
+    {
+        $task = Tasks::find($task_id);
+        // Check if the task exists and has content
+        return $task?->content()->exists() ?? false;
     }
 }

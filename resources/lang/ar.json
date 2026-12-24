@@ -1523,5 +1523,6 @@
     "The selected task is invalid.": "المهمة المحددة غير صالحة.",
     "The table field is required.": "حقل الجدول مطلوب.",
     "The table must be a string.": "يجب أن يكون الجدول نصًا.",
-    "The selected table is invalid.": "الجدول المحدد غير صالح."
+    "The selected table is invalid.": "الجدول المحدد غير صالح.",
+    "Cannot delete task": "لا يمكن حذف المهمة"
 }

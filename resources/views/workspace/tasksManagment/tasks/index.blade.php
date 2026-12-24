@@ -461,13 +461,14 @@
                             if (window.tasks.permissions.delete) {
                                 let $delete = $("<a>", {
                                         href: "javascript:void(0)",
-                                        class: "dropdown-item delete-task",
+                                        class: item.can_delete ? "dropdown-item delete-task" :
+                                            "dropdown-item disabled",
                                         delete_id: item.id
                                     })
                                     .append(
                                         $("<i>").addClass("fas fa-trash")
                                     )
-                                    .append("{{ __('Delete') }}");
+                                    .append(item.can_delete ? " {{ __('Delete') }}" : "{{ __('Cannot delete task') }}");
                                 $menu.append($delete);
                             }
                             let $details = $("<a>", {

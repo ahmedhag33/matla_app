@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Workspace;
 use App\Events\Workspace\NotifyToMemberTask;
 use App\Events\Workspace\NotifyUpdateTaskStatus;
 use App\Exceptions\DatabaseException;
+use App\Helpers\WorkspaceView;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Workspace\TaskRequest;
 use App\Models\Episode;
@@ -113,6 +114,7 @@ class TasksController extends Controller
                     'completed_at' => $task->completed_at_formatted ?? __('Not Completed'),
                     'status' => $task->status_formatted ?? '',
                     'priority' => $task->priority_formatted ?? '',
+                    'can_delete' => !WorkspaceView::check_tasks_has_content($task->id),
                 ];
             });
             return $this->returnData([
